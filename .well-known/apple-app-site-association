@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BGJ9Z72W23.app.paypadi"],
+        "components": [
+          { "/": "/pay", "comment": "Pay a driver from the QR sticker in the cab" },
+          { "/": "/pay/", "comment": "Same, with a trailing slash" }
+        ]
+      }
+    ]
+  }
+}

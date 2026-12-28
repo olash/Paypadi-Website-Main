@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay your ride with Paypadi</title>
+<meta name="description" content="You scanned a Paypadi code. Open it in the Paypadi app to pay the driver.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F39200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Danfo&display=swap">
+<!--
+  The page a phone opens when someone scans a cab's QR code and Paypadi is not installed
+  (or the phone did not hand the link to the app). With the app installed, iOS and Android
+  open /pay links straight in the app: see .well-known/ and vercel.json.
+-->
+<style>
+  :root { --amber: #F39200; --ink: #1A1714; --cream: #F5F3F1; --grey: #4A3F35; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; background: var(--amber); color: var(--ink); font-family: Archivo, system-ui, sans-serif; display: flex; flex-direction: column; }
+  main { width: 100%; max-width: 480px; margin: 0 auto; padding: 28px 22px 40px; display: flex; flex-direction: column; gap: 26px; flex: 1; }
+  .logo { height: 30px; width: auto; display: block; }
+  h1 { margin: 0; font-family: Danfo, Archivo, sans-serif; font-weight: 400; font-size: clamp(46px, 15vw, 68px); line-height: .88; text-transform: uppercase; }
+  .band { margin: 0 -22px; padding: 14px 22px 12px; background: var(--ink); color: var(--amber); }
+  .lead { margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border-radius: 999px; font: 700 17px/1 Archivo, sans-serif; text-decoration: none; border: 2px solid var(--ink); }
+  .btn-ink { background: var(--ink); color: var(--cream); }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .note { margin: 0; font-size: 15px; line-height: 1.45; color: var(--grey); text-align: center; }
+  .card { background: var(--cream); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .card h2 { margin: 0; font-size: 17px; font-weight: 800; font-stretch: 125%; }
+  .card ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.45; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+  .check svg { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+  footer { padding: 18px 22px 28px; text-align: center; font-size: 14px; }
+  footer a { color: var(--ink); font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a href="/" aria-label="Paypadi home" style="color: inherit"><svg class="logo" viewBox="-166.806 -12.5 856.196 142.297" role="img" aria-label="Paypadi" fill="currentColor"><path d="M-166.806 38.453L-166.806 -10.422L-140.834 -10.422L-138.237 3.949L-136.852 3.949Q-129.926 -5.228 -120.664 -8.863Q-111.401 -12.5 -101.012 -12.5Q-86.988 -12.5 -76.167 -7.306Q-65.345 -2.111 -59.199 8.45Q-53.052 19.013 -53.052 35.288Q-53.052 36.898 -53.112 38.453L-85.475 38.453Q-85.429 37.66 -85.429 36.845L-85.429 33.903Q-85.429 27.15 -88.2 22.042Q-90.97 16.935 -96.511 14.164Q-102.052 11.394 -110.189 11.394Q-118.327 11.394 -123.866 14.336Q-129.407 17.28 -132.177 22.474Q-134.948 27.669 -134.948 34.767L-134.948 35.807Q-134.948 37.16 -134.842 38.453ZM-166.806 114.24L-166.806 50.365L-130.736 50.365Q-129.824 51.609 -128.714 52.688Q-125.599 55.717 -120.924 57.45Q-116.249 59.18 -110.016 59.18Q-101.878 59.18 -96.424 56.323Q-92.091 54.055 -89.454 50.365L-54.636 50.365Q-56.173 56.97 -59.199 62.211Q-65.345 72.859 -75.993 77.966Q-86.641 83.074 -100.146 83.074Q-106.207 83.074 -112.439 81.776Q-118.673 80.478 -124.127 77.62Q-129.581 74.763 -133.389 70.262L-134.774 70.262L-134.774 114.24Z"/><path d="M589.68 101.744Q578.052 101.744 568.968 97.456Q559.884 93.169 554.651 84.23Q549.419 75.291 549.419 61.628Q549.419 47.965 554.651 39.099Q559.884 30.233 568.823 25.872Q577.762 21.512 589.099 21.512Q594.186 21.512 599.419 22.674Q604.651 23.837 609.23 26.235Q613.808 28.634 617.006 32.413L618.169 32.413L618.169 -5.378L645.058 -5.378L645.058 100L623.256 100L621.221 88.081L619.913 88.081Q614.244 95.64 606.395 98.692Q598.547 101.744 589.68 101.744ZM331.686 127.907L331.686 23.256L353.488 23.256L355.669 35.32L356.831 35.32Q362.645 27.616 370.422 24.564Q378.198 21.512 386.919 21.512Q398.692 21.512 407.776 25.872Q416.86 30.233 422.02 39.099Q427.18 47.965 427.18 61.628Q427.18 75.291 422.02 84.23Q416.86 93.169 407.922 97.456Q398.983 101.744 387.645 101.744Q382.558 101.744 377.326 100.654Q372.093 99.564 367.515 97.166Q362.936 94.767 359.738 90.988L358.576 90.988L358.576 127.907ZM9.448 127.907L9.448 23.256L31.25 23.256L33.43 35.32L34.593 35.32Q40.407 27.616 48.183 24.564Q55.959 21.512 64.68 21.512Q76.453 21.512 85.538 25.872Q94.622 30.233 99.782 39.099Q104.942 47.965 104.942 61.628Q104.942 75.291 99.782 84.23Q94.622 93.169 85.683 97.456Q76.744 101.744 65.407 101.744Q60.32 101.744 55.087 100.654Q49.855 99.564 45.276 97.166Q40.698 94.767 37.5 90.988L36.337 90.988L36.337 127.907ZM471.221 101.744Q464.099 101.744 457.922 100.727Q451.744 99.709 447.166 97.166Q442.587 94.622 440.044 90.189Q437.5 85.756 437.5 78.924Q437.5 69.767 442.442 64.462Q447.384 59.157 456.541 56.759Q465.698 54.36 478.125 53.706Q490.552 53.052 505.523 53.052L505.523 50.727Q505.523 46.221 503.27 43.605Q501.017 40.988 496.73 39.826Q492.442 38.663 486.047 38.663Q481.395 38.663 477.035 39.39Q472.674 40.116 469.913 41.642Q467.151 43.169 467.151 45.785L467.151 46.948L439.971 46.948Q439.826 46.366 439.826 45.93L439.826 44.767Q439.826 37.936 445.203 32.703Q450.581 27.471 461.192 24.491Q471.802 21.512 487.355 21.512Q501.89 21.512 511.919 24.055Q521.948 26.599 527.108 32.195Q532.267 37.791 532.267 47.238L532.267 77.907Q532.267 80.378 533.43 81.977Q534.593 83.576 537.064 83.576L544.767 83.576L544.767 98.983Q542.733 99.855 538.227 100.799Q533.721 101.744 528.634 101.744Q521.512 101.744 517.151 100.291Q512.791 98.837 510.683 96.294Q508.576 93.75 507.703 90.698L506.541 90.698Q502.471 94.041 497.02 96.584Q491.57 99.128 485.174 100.436Q478.779 101.744 471.221 101.744ZM148.983 101.744Q141.86 101.744 135.683 100.727Q129.506 99.709 124.927 97.166Q120.349 94.622 117.805 90.189Q115.262 85.756 115.262 78.924Q115.262 69.767 120.203 64.462Q125.145 59.157 134.302 56.759Q143.459 54.36 155.887 53.706Q168.314 53.052 183.285 53.052L183.285 50.727Q183.285 46.221 181.032 43.605Q178.779 40.988 174.491 39.826Q170.203 38.663 163.808 38.663Q159.157 38.663 154.797 39.39Q150.436 40.116 147.674 41.642Q144.913 43.169 144.913 45.785L144.913 46.948L117.733 46.948Q117.587 46.366 117.587 45.93L117.587 44.767Q117.587 37.936 122.965 32.703Q128.343 27.471 138.953 24.491Q149.564 21.512 165.116 21.512Q179.651 21.512 189.68 24.055Q199.709 26.599 204.869 32.195Q210.029 37.791 210.029 47.238L210.029 77.907Q210.029 80.378 211.192 81.977Q212.355 83.576 214.826 83.576L222.529 83.576L222.529 98.983Q220.494 99.855 215.988 100.799Q211.483 101.744 206.395 101.744Q199.273 101.744 194.913 100.291Q190.552 98.837 188.445 96.294Q186.337 93.75 185.465 90.698L184.302 90.698Q180.233 94.041 174.782 96.584Q169.331 99.128 162.936 100.436Q156.541 101.744 148.983 101.744ZM243.605 129.797Q238.663 129.797 234.811 128.997Q230.959 128.198 227.762 127.18L227.762 111.483L239.826 111.483Q245.785 111.483 249.346 110.029Q252.907 108.576 254.942 105.959Q256.977 103.343 258.721 100L221.366 23.256L250.727 23.256L265.407 58.721Q266.424 61.047 267.805 64.535Q269.186 68.023 270.567 71.584Q271.948 75.145 272.965 77.762L274.273 77.762Q274.709 76.744 275.509 74.419Q276.308 72.093 277.398 69.186L279.578 63.372Q280.669 60.465 281.541 58.285L295.203 23.256L323.256 23.256L290.843 93.169Q287.064 101.017 283.212 107.703Q279.36 114.39 274.128 119.331Q268.895 124.273 261.483 127.035Q254.07 129.797 243.605 129.797ZM662.5 100L662.5 23.256L689.39 23.256L689.39 100ZM57.122 81.686Q63.953 81.686 68.532 79.288Q73.11 76.89 75.436 72.602Q77.762 68.314 77.762 62.936L77.762 60.465Q77.762 54.797 75.436 50.509Q73.11 46.221 68.459 43.895Q63.808 41.57 56.977 41.57Q50.145 41.57 45.494 44.041Q40.843 46.512 38.517 50.872Q36.192 55.233 36.192 61.192L36.192 62.064Q36.192 66.424 37.5 70.058Q38.808 73.692 41.424 76.235Q44.041 78.779 47.965 80.233Q51.89 81.686 57.122 81.686ZM379.36 81.686Q386.192 81.686 390.77 79.288Q395.349 76.89 397.674 72.602Q400 68.314 400 62.936L400 60.465Q400 54.797 397.674 50.509Q395.349 46.221 390.698 43.895Q386.047 41.57 379.215 41.57Q372.384 41.57 367.733 44.041Q363.081 46.512 360.756 50.872Q358.43 55.233 358.43 61.192L358.43 62.064Q358.43 66.424 359.738 70.058Q361.047 73.692 363.663 76.235Q366.279 78.779 370.203 80.233Q374.128 81.686 379.36 81.686ZM597.529 81.686Q604.506 81.686 609.084 79.215Q613.663 76.744 615.988 72.384Q618.314 68.023 618.314 62.209L618.314 61.192Q618.314 56.831 617.006 53.198Q615.698 49.564 613.081 47.02Q610.465 44.477 606.541 43.023Q602.616 41.57 597.384 41.57Q590.552 41.57 585.974 43.968Q581.395 46.366 579.07 50.581Q576.744 54.797 576.744 60.465L576.744 62.936Q576.744 68.459 579.142 72.747Q581.541 77.035 586.119 79.36Q590.698 81.686 597.529 81.686ZM156.541 84.738Q159.884 84.738 164.317 83.939Q168.75 83.14 173.11 81.541Q177.471 79.942 180.378 77.398Q183.285 74.855 183.285 71.221L183.285 66.86Q168.895 66.86 159.738 68.023Q150.581 69.186 146.221 71.584Q141.86 73.983 141.86 77.762Q141.86 80.669 143.968 82.195Q146.076 83.721 149.491 84.23Q152.907 84.738 156.541 84.738ZM478.779 84.738Q482.122 84.738 486.555 83.939Q490.988 83.14 495.349 81.541Q499.709 79.942 502.616 77.398Q505.523 74.855 505.523 71.221L505.523 66.86Q491.134 66.86 481.977 68.023Q472.82 69.186 468.459 71.584Q464.099 73.983 464.099 77.762Q464.099 80.669 466.206 82.195Q468.314 83.721 471.73 84.23Q475.145 84.738 478.779 84.738ZM662.5 12.645L662.5 -5.378L689.39 -5.378L689.39 12.645Z"/></svg></a>
+
+  <div>
+    <h1>Scan.</h1>
+    <h1 class="band">Pay. Waka.</h1>
+  </div>
+
+  <p class="lead" id="lead">You scanned a Paypadi cab. Open it in the Paypadi app to pay the driver, with no cash and no change.</p>
+
+  <div class="actions">
+    <a class="btn btn-ink" id="open" href="#" hidden>Open Paypadi</a>
+    <a class="btn btn-line" id="play" href="https://play.google.com/store/apps/details?id=app.paypadi">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3.6v16.8a.9.9 0 0 0 1.4.8l13.2-8.4a.9.9 0 0 0 0-1.6L7.4 2.8A.9.9 0 0 0 6 3.6z"/></svg>
+      Get it on Google Play
+    </a>
+    <a class="btn btn-line" id="appstore" href="#" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.8a4.8 4.8 0 0 0-4 2.5c-1.8 3-.5 7.5 1.2 10 .8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.7-4.2zM14 5.4A4.3 4.3 0 0 0 15 2.2a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1 3.6 3.6 0 0 0 2.9-1.4z"/></svg>
+      Download on the App Store
+    </a>
+    <p class="note" id="ios-note" hidden>On iPhone, search for Paypadi in the App Store.</p>
+  </div>
+
+  <section class="card" aria-labelledby="have-it">
+    <h2 id="have-it">Already have Paypadi?</h2>
+    <ol>
+      <li>Open Paypadi and tap <strong>Pay</strong>.</li>
+      <li>Scan the code again, or type the cab number printed under it.</li>
+      <li>Check the name, then confirm.</li>
+    </ol>
+    <div class="check">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F39200"/><path d="M7.2 12.4l3.1 3.1 6.5-6.8" fill="none" stroke="#1A1714" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Before you pay, make sure the app shows the driver&rsquo;s name and the cab number on the sticker. If they don&rsquo;t match, don&rsquo;t pay.</span>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="/">About Paypadi</a> &middot; <a href="/legal.html#terms">Terms</a> &middot; <a href="/legal.html#privacy">Privacy</a>
+</footer>
+<script>
+  // Set this once the iPhone app is live, e.g. "https://apps.apple.com/app/id1234567890".
+  var APP_STORE_URL = "";
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=app.paypadi";
+
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var key = q.has("r") ? "r" : "u";
+    var id = (q.get(key) || "").trim();
+    var valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    var ua = navigator.userAgent || "";
+    var android = /android/i.test(ua);
+    var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    var appStore = document.getElementById("appstore");
+    var play = document.getElementById("play");
+    if (APP_STORE_URL) { appStore.href = APP_STORE_URL; appStore.hidden = false; }
+    else if (ios) { document.getElementById("ios-note").hidden = false; }
+    if (ios) {
+      play.hidden = true;
+      if (APP_STORE_URL) appStore.parentNode.insertBefore(appStore, play);
+    }
+
+    if (valid && (android || ios)) {
+      var open = document.getElementById("open");
+      var path = "pay?" + key + "=" + id.toLowerCase();
+      open.href = android
+        ? "intent://" + path + "#Intent;scheme=paypadi;package=app.paypadi;S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end"
+        : "paypadi://" + path;
+      open.hidden = false;
+    }
+    if (!valid) {
+      document.getElementById("lead").textContent = "Pay for danfo, keke and campus cabs straight from your phone. Get the Paypadi app to start.";
+    }
+  })();
+</script>
+</body>
+</html>
