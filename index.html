@@ -1,1015 +1,305 @@
-<html lang="en" class="scroll-smooth">
-
+<!doctype html>
+<html lang="en-NG">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paypadi | Instant Campus Ride Payments</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600&amp;display=swap"
-        rel="stylesheet">
-    <style>
-        /* Base typography adjustments */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #FAFAFA;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6,
-        .font-display {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        /* Scroll Reveal Utilities */
-        .reveal-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal-up.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .delay-100 {
-            transition-delay: 100ms;
-        }
-
-        .delay-200 {
-            transition-delay: 200ms;
-        }
-
-        .delay-300 {
-            transition-delay: 300ms;
-        }
-
-        /* Marquee Animation */
-        @keyframes marquee {
-            0% {
-                transform: translateX(0%);
-            }
-
-            100% {
-                transform: translateX(-100%);
-            }
-        }
-
-        .animate-marquee {
-            animation: marquee 25s linear infinite;
-        }
-
-        /* FAQ Transition */
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Dashed Line Animation */
-        .path-line {
-            stroke-dasharray: 10;
-            animation: dash 20s linear infinite;
-        }
-
-        @keyframes dash {
-            to {
-                stroke-dashoffset: -1000;
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paypadi · Pay your ride in one tap</title>
+<meta name="description" content="Paypadi is a wallet for danfo, keke and campus rides in Lagos. Pay any driver by QR code or cab number for a flat ₦5. Drivers get every fare in full, at once.">
+<meta name="theme-color" content="#F39200">
+<meta property="og:title" content="Paypadi · Pay your ride in one tap">
+<meta property="og:description" content="A wallet for danfo, keke and campus rides in Lagos. Pay any driver by QR code or cab number for a flat ₦5.">
+<meta property="og:image" content="https://paypadi-website-main.vercel.app/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon-32.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/app-icon-512.png">
+<link rel="preload" href="fonts/ArchivoExpanded-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-
-<body class="text-slate-600 antialiased selection:bg-[#00C4B5] selection:text-white">
-
-    <!-- Global Header -->
-    <header
-        class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-slate-100/50 transition-all duration-300"
-        id="header">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <!-- Logo replaced with uploaded official logo -->
-            <a href="#" class="flex items-center gap-2 group">
-                <img src="assets/images/logo.jpg" alt="Paypadi Logo"
-                    class="h-8 w-auto transform group-hover:scale-105 transition-transform duration-300">
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="#how-it-works"
-                    class="hover:text-[#00C4B5] transition-colors text-base font-medium text-slate-600">How it Works</a>
-                <a href="#drivers"
-                    class="hover:text-[#00C4B5] transition-colors text-base font-medium text-slate-600">Drivers</a>
-                <a href="#safety"
-                    class="hover:text-[#00C4B5] transition-colors text-base font-medium text-slate-600">Safety</a>
-                <a href="#faqs"
-                    class="hover:text-[#00C4B5] transition-colors text-base font-medium text-slate-600">FAQs</a>
-            </nav>
-
-            <!-- CTA -->
-            <div class="flex items-center">
-                <button
-                    class="magnetic-btn hidden md:flex hover:bg-slate-800 active:scale-95 transition-all text-base font-semibold text-white bg-slate-900 rounded-full pt-3 pr-6 pb-3 pl-6 shadow-sm items-center justify-center">Get
-                    the App</button>
-                <button class="md:hidden p-2 text-slate-900">
-                    <i data-lucide="menu"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main class="">
-        <!-- Hero Section -->
-        <section class="overflow-hidden pt-40 pr-6 pb-20 pl-6 relative">
-            <div
-                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00C4B5]/5 rounded-full blur-3xl -z-10 pointer-events-none">
-            </div>
-
-            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-                <!-- Text Content -->
-                <div class="flex flex-col items-start reveal-up">
-                    <div
-                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 border border-orange-100 mb-6">
-                        <span class="flex h-2 w-2 rounded-full bg-[#FF9100]"></span>
-                        <span class="text-sm font-medium text-[#FF9100]">Now live on campus</span>
-                    </div>
-
-                    <h1
-                        class="font-display font-semibold text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-slate-900 mb-6">
-                        Pay for Campus Rides <br class="hidden lg:block">
-                        <span class="text-[#FF9100]">Instantly.</span>
-                    </h1>
-
-                    <p class="text-xl md:text-2xl text-slate-600 mb-10 max-w-lg leading-relaxed">
-                        No cash. No delays. Just tap and go. The fastest, most secure way to move around your
-                        institution.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                        <button
-                            class="magnetic-btn flex items-center justify-center gap-2 bg-[#00C4B5] text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#00B0A3] hover:shadow-[0_8px_30px_-8px_rgba(0,196,181,0.5)] active:scale-95 transition-all">
-                            <iconify-icon icon="ic:baseline-apple" class="w-6 h-6"></iconify-icon>
-                            Download for iOS
-                        </button>
-                        <button
-                            class="magnetic-btn flex items-center justify-center gap-2 bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-full text-lg font-semibold hover:bg-slate-50 hover:border-slate-300 active:scale-95 transition-all">
-                            <iconify-icon icon="ion:logo-google-playstore"
-                                class="w-5 h-5 text-slate-900"></iconify-icon>
-                            Download for Android
-                        </button>
-                    </div>
-
-                    <div class="mt-10 flex items-center gap-4 text-sm font-medium text-slate-500">
-                        <div class="flex -space-x-2">
-                            <img src="https://i.pravatar.cc/100?img=1" alt="User"
-                                class="w-8 h-8 rounded-full border-2 border-white">
-                            <img src="https://i.pravatar.cc/100?img=2" alt="User"
-                                class="w-8 h-8 rounded-full border-2 border-white">
-                            <img src="https://i.pravatar.cc/100?img=3" alt="User"
-                                class="w-8 h-8 rounded-full border-2 border-white">
-                        </div>
-                        <p>Join 10,000+ students already riding</p>
-                    </div>
-                </div>
-
-                <!-- Hero Visual (CSS Mockup with Hover Toast Interaction) -->
-                <div class="relative w-full max-w-[340px] mx-auto lg:ml-auto reveal-up delay-200">
-                    <div class="absolute -right-12 -top-12 w-32 h-32 bg-[#FF9100]/10 rounded-full blur-2xl"></div>
-                    <div class="absolute -left-8 -bottom-8 w-40 h-40 bg-[#00C4B5]/20 rounded-full blur-2xl"></div>
-
-                    <!-- Phone Frame with group class -->
-                    <div
-                        class="relative bg-white rounded-[2.5rem] border-[12px] border-slate-900 shadow-2xl aspect-[1/2.1] w-full transform rotate-[-2deg] hover:rotate-0 transition-transform duration-500 ease-out group">
-
-                        <!-- Top Notch area -->
-                        <div class="absolute top-0 inset-x-0 h-6 bg-slate-900 rounded-b-3xl w-1/2 mx-auto z-20"></div>
-
-                        <div
-                            class="absolute inset-0 bg-[#F8FAFC] flex flex-col pointer-events-none rounded-[1.5rem] overflow-hidden">
-                            <!-- Status Bar -->
-                            <div
-                                class="flex justify-between items-center px-6 pt-4 pb-2 text-xs font-semibold text-slate-800 z-10">
-                                <span>9:41</span>
-                                <div class="flex gap-1">
-                                    <i data-lucide="signal" class="w-3 h-3"></i>
-                                    <i data-lucide="wifi" class="w-3 h-3"></i>
-                                    <i data-lucide="battery-full" class="w-4 h-3"></i>
-                                </div>
-                            </div>
-
-                            <!-- Header -->
-                            <div class="px-5 py-3 flex justify-between items-center bg-white">
-                                <div class="flex items-center gap-3">
-                                    <img src="https://i.pravatar.cc/150?img=11" alt="Profile"
-                                        class="w-10 h-10 rounded-full bg-slate-200">
-                                    <div>
-                                        <p class="text-xs text-slate-500">Mon Jun 22</p>
-                                        <p class="text-sm font-semibold text-slate-900">Hi, Abdurrahman</p>
-                                    </div>
-                                </div>
-                                <div class="relative">
-                                    <i data-lucide="bell" class="w-5 h-5 text-slate-600"></i>
-                                    <div
-                                        class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border border-white">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Balance Card -->
-                            <div class="px-5 mt-4">
-                                <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="text-sm text-slate-500 font-medium">Available Balance</span>
-                                        <i data-lucide="eye" class="w-4 h-4 text-slate-400"></i>
-                                    </div>
-                                    <h2 class="font-display text-3xl font-semibold text-slate-900 tracking-tight mb-2">
-                                        ₦500,000</h2>
-                                    <div class="flex items-center justify-between mt-4">
-                                        <div class="flex items-center gap-1 text-xs text-slate-400">
-                                            <span>Account No: 08135975351</span>
-                                            <i data-lucide="copy" class="w-3 h-3"></i>
-                                        </div>
-                                    </div>
-                                    <button
-                                        class="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-[#00C4B5] bg-[#00C4B5]/10 px-4 py-2 rounded-full w-max">
-                                        <i data-lucide="plus" class="w-4 h-4"></i>
-                                        Add Money
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Input Area -->
-                            <div class="px-5 mt-6">
-                                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center">
-                                    <span class="font-display text-3xl font-medium text-slate-300">₦00.00</span>
-                                </div>
-                            </div>
-
-                            <!-- Quick Amounts -->
-                            <div class="px-5 mt-4 flex justify-between gap-2">
-                                <span
-                                    class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600 bg-white">₦200</span>
-                                <span
-                                    class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600 bg-white">₦400</span>
-                                <span
-                                    class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600 bg-white">₦600</span>
-                                <span
-                                    class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-medium text-slate-600 bg-white">₦800</span>
-                            </div>
-
-                            <!-- Numpad -->
-                            <div class="px-8 mt-6 grid grid-cols-3 gap-y-6 text-center mb-6">
-                                <span class="text-xl font-semibold text-slate-800">1</span>
-                                <span class="text-xl font-semibold text-slate-800">2</span>
-                                <span class="text-xl font-semibold text-slate-800">3</span>
-                                <span class="text-xl font-semibold text-slate-800">4</span>
-                                <span class="text-xl font-semibold text-slate-800">5</span>
-                                <span class="text-xl font-semibold text-slate-800">6</span>
-                                <span class="text-xl font-semibold text-slate-800">7</span>
-                                <span class="text-xl font-semibold text-slate-800">8</span>
-                                <span class="text-xl font-semibold text-slate-800">9</span>
-                                <span>.</span>
-                                <span class="text-xl font-semibold text-slate-800">0</span>
-                                <div class="flex justify-center items-center">
-                                    <i data-lucide="delete" class="w-5 h-5 text-slate-400"></i>
-                                </div>
-                            </div>
-
-                            <!-- Action Button & Bottom Nav -->
-                            <div
-                                class="mt-auto bg-white px-5 pt-4 pb-8 border-t border-slate-100 flex flex-col gap-4 relative z-10">
-                                <div class="flex gap-3">
-                                    <button
-                                        class="flex-1 bg-[#00C4B5] text-white rounded-xl py-3.5 font-semibold text-base flex justify-center items-center gap-2">
-                                        Send Cash <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                    </button>
-                                    <button
-                                        class="w-14 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-center">
-                                        <i data-lucide="scan-line" class="w-5 h-5 text-slate-700"></i>
-                                    </button>
-                                </div>
-                                <div class="flex justify-between px-6 pt-2">
-                                    <div class="flex flex-col items-center gap-1 text-[#00C4B5]">
-                                        <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
-                                        <span class="text-[10px] font-medium">Transfer</span>
-                                    </div>
-                                    <div class="flex flex-col items-center gap-1 text-slate-400">
-                                        <i data-lucide="history" class="w-5 h-5"></i>
-                                        <span class="text-[10px] font-medium">History</span>
-                                    </div>
-                                    <div class="flex flex-col items-center gap-1 text-slate-400">
-                                        <i data-lucide="settings" class="w-5 h-5"></i>
-                                        <span class="text-[10px] font-medium">Settings</span>
-                                    </div>
-                                </div>
-                                <div class="w-1/3 h-1 bg-slate-900 rounded-full mx-auto mt-2"></div>
-                            </div>
-
-                            <!-- Slide-up Toast Interaction -->
-                            <div
-                                class="absolute bottom-6 inset-x-4 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl p-4 flex items-center gap-3 transform translate-y-[150%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out z-50 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] border border-white/10">
-                                <div
-                                    class="w-10 h-10 bg-[#00C4B5] rounded-full flex items-center justify-center shrink-0">
-                                    <i data-lucide="check" class="w-6 h-6 text-white"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-semibold mb-0.5">Payment Successful</p>
-                                    <p class="text-[11px] text-slate-300 font-medium">₦400 sent to Cab #042</p>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Social Proof Marquee -->
-        <div class="border-y border-slate-200 bg-white py-6 overflow-hidden flex items-center relative">
-            <div class="absolute left-0 w-24 h-full bg-gradient-to-r from-white to-transparent z-10"></div>
-            <div class="absolute right-0 w-24 h-full bg-gradient-to-l from-white to-transparent z-10"></div>
-            <div
-                class="flex whitespace-nowrap animate-marquee items-center gap-16 px-8 text-lg font-semibold text-slate-400 font-display tracking-tight">
-                <span>Used by students across campus</span>
-                <i data-lucide="sparkles" class="w-5 h-5 text-[#FF9100]"></i>
-                <span>Trusted by 500+ drivers</span>
-                <i data-lucide="shield-check" class="w-5 h-5 text-[#00C4B5]"></i>
-                <span>Instant, secure transactions</span>
-                <i data-lucide="sparkles" class="w-5 h-5 text-[#FF9100]"></i>
-                <span>Used by students across campus</span>
-                <i data-lucide="shield-check" class="w-5 h-5 text-[#00C4B5]"></i>
-                <span>Trusted by 500+ drivers</span>
-            </div>
-        </div>
-
-        <!-- Problem -> Solution Cards -->
-        </section>
-
-        <!-- Cablink Section [NEW] -->
-        <section id="cablink" class="py-24 px-6 bg-white overflow-hidden">
-            <div class="max-w-7xl mx-auto">
-                <div class="grid lg:grid-cols-2 gap-16 items-center">
-                    <div class="reveal-up">
-                        <div
-                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C4B5]/10 border border-[#00C4B5]/20 mb-6">
-                            <span class="flex h-2 w-2 rounded-full bg-[#00C4B5]"></span>
-                            <span class="text-sm font-medium text-[#00C4B5]">Powered by Cablink</span>
-                        </div>
-                        <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-6">
-                            Building <span class="text-[#00C4B5]">smarter</span> campus mobility experiences
-                        </h2>
-                        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
-                            <p>
-                                Cablink is a campus transportation platform focused on improving mobility and
-                                transportation experiences within school environments
-                            </p>
-                            <p>
-                                As part of the Cablink ecosystem, Paypadi was developed to simplify how students and
-                                riders pay for campus transportation. Paypadi enables fast, secure, and cashless
-                                payments for campus rides — eliminating the stress of handling physical cash or
-                                searching for change.
-                            </p>
-                            <p>
-                                Together, Cablink and Paypadi are helping create a smarter, safer, and more efficient
-                                transportation experience on campus.
-                            </p>
-                        </div>
-
-                        <div class="mt-10 grid grid-cols-2 gap-6">
-                            <div
-                                class="p-6 rounded-2xl bg-slate-50 border border-slate-100 group hover:border-[#00C4B5]/30 transition-colors">
-                                <div
-                                    class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center mb-4 text-[#00C4B5]">
-                                    <i data-lucide="truck" class="w-6 h-6"></i>
-                                </div>
-                                <h4 class="font-semibold text-slate-900 mb-1">Cablink</h4>
-                                <p class="text-sm text-slate-500">Transportation Network</p>
-                            </div>
-                            <div
-                                class="p-6 rounded-2xl bg-slate-50 border border-slate-100 group hover:border-[#FF9100]/30 transition-colors">
-                                <div
-                                    class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center mb-4 text-[#FF9100]">
-                                    <i data-lucide="wallet" class="w-6 h-6"></i>
-                                </div>
-                                <h4 class="font-semibold text-slate-900 mb-1">Paypadi</h4>
-                                <p class="text-sm text-slate-500">Payment Infrastructure</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="relative reveal-up delay-200">
-                        <div
-                            class="absolute -inset-4 bg-gradient-to-tr from-[#00C4B5]/10 to-[#FF9100]/10 rounded-[2.5rem] blur-2xl -z-10">
-                        </div>
-                        <img src="assets/images/cablink-illustration.png" alt="Cablink and Paypadi Illustration"
-                            class="w-full h-auto rounded-3xl shadow-2xl border border-slate-200 transform hover:scale-[1.02] transition-transform duration-500">
-
-                        <!-- Overlay Card -->
-                        <div
-                            class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 hidden md:block max-w-[240px] animate-bounce-subtle">
-                            <div class="flex items-center gap-3 mb-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-[#00C4B5] flex items-center justify-center text-white">
-                                    <i data-lucide="zap" class="w-5 h-5"></i>
-                                </div>
-                                <p class="text-sm font-bold text-slate-900">Seamless Integration</p>
-                            </div>
-                            <p class="text-xs text-slate-500 leading-relaxed">Pay for your Cablink rides directly with
-                                your Paypadi wallet balance.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- How It Works (Flow) -->
-        <section id="how-it-works" class="py-24 px-6 bg-white overflow-hidden">
-            <div class="max-w-4xl mx-auto">
-                <div class="text-center mb-20 reveal-up">
-                    <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 mb-4">Three
-                        steps to move.</h2>
-                </div>
-
-                <div class="relative">
-                    <!-- Connecting SVG Line -->
-                    <div
-                        class="absolute left-8 md:left-1/2 top-10 bottom-10 w-0.5 bg-slate-100 -translate-x-1/2 hidden md:block">
-                    </div>
-                    <svg class="absolute left-8 md:left-1/2 top-10 bottom-10 w-2 h-full -translate-x-1/2 hidden md:block"
-                        preserveAspectRatio="none">
-                        <line x1="4" y1="0" x2="4" y2="100%" stroke="#00C4B5" stroke-width="2" class="path-line"
-                            stroke-dasharray="8 8"></line>
-                    </svg>
-
-                    <!-- Step 1 -->
-                    <div
-                        class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-16 group reveal-up">
-                        <div
-                            class="md:w-5/12 text-left md:text-right order-2 md:order-1 pl-16 md:pl-0 mt-4 md:mt-0 pr-8">
-                            <h3 class="text-2xl font-semibold font-display text-slate-900 mb-2">Top up wallet</h3>
-                            <p class="text-lg text-slate-600">Fund your Paypadi account securely via bank transfer or
-                                card.</p>
-                        </div>
-                        <div
-                            class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-16 h-16 bg-white border-4 border-slate-50 rounded-2xl shadow-lg flex items-center justify-center z-10 group-hover:border-[#00C4B5]/30 transition-colors">
-                            <div
-                                class="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-display font-semibold text-lg">
-                                1</div>
-                        </div>
-                        <div class="md:w-5/12 order-3 md:order-3 hidden md:flex justify-start pl-8">
-                            <div
-                                class="w-14 h-14 bg-[#00C4B5]/10 rounded-full flex items-center justify-center text-[#00C4B5]">
-                                <i data-lucide="wallet" class="w-6 h-6"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div
-                        class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-16 group reveal-up delay-100">
-                        <div class="md:w-5/12 order-3 md:order-1 hidden md:flex justify-end pr-8">
-                            <div
-                                class="w-14 h-14 bg-[#FF9100]/10 rounded-full flex items-center justify-center text-[#FF9100]">
-                                <i data-lucide="scan-line" class="w-6 h-6"></i>
-                            </div>
-                        </div>
-                        <div
-                            class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-16 h-16 bg-white border-4 border-slate-50 rounded-2xl shadow-lg flex items-center justify-center z-10 group-hover:border-[#FF9100]/30 transition-colors">
-                            <div
-                                class="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-display font-semibold text-lg">
-                                2</div>
-                        </div>
-                        <div class="md:w-5/12 text-left order-2 pl-16 md:pl-8 mt-4 md:mt-0">
-                            <h3 class="text-2xl font-semibold font-display text-slate-900 mb-2">Scan or Enter</h3>
-                            <p class="text-lg text-slate-600">Scan the driver's QR code or enter their unique cab
-                                number.</p>
-                        </div>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div
-                        class="relative flex flex-col md:flex-row items-start md:items-center justify-between group reveal-up delay-200">
-                        <div
-                            class="md:w-5/12 text-left md:text-right order-2 md:order-1 pl-16 md:pl-0 mt-4 md:mt-0 pr-8">
-                            <h3 class="text-2xl font-semibold font-display text-slate-900 mb-2">Pay instantly</h3>
-                            <p class="text-lg text-slate-600">Enter amount and confirm. The driver gets paid before you
-                                step out.</p>
-                        </div>
-                        <div
-                            class="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-16 h-16 bg-[#00C4B5] border-4 border-white rounded-2xl shadow-lg flex items-center justify-center z-10 group-hover:scale-110 transition-transform">
-                            <i data-lucide="check" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <div class="md:w-5/12 order-3 hidden md:flex justify-start pl-8">
-                            <div
-                                class="w-14 h-14 bg-[#00C4B5]/10 rounded-full flex items-center justify-center text-[#00C4B5]">
-                                <i data-lucide="zap" class="w-6 h-6"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bento Features Grid -->
-        <section class="bg-slate-50 pt-24 pr-6 pb-24 pl-6">
-            <div class="max-w-7xl mx-auto">
-                <div class="mb-12 reveal-up">
-                    <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">Everything
-                        you need. <br><span class="text-slate-500">Nothing you don't.</span></h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[240px]">
-                    <!-- Large Box -->
-                    <div
-                        class="md:col-span-2 bg-white rounded-3xl p-8 border border-slate-200 flex flex-col justify-between overflow-hidden relative group reveal-up">
-                        <div class="relative z-10 max-w-sm">
-                            <div
-                                class="w-10 h-10 rounded-full bg-[#00C4B5]/10 flex items-center justify-center text-[#00C4B5] mb-4">
-                                <i data-lucide="zap" class="w-5 h-5"></i>
-                            </div>
-                            <h3 class="text-2xl font-semibold font-display text-slate-900 mb-2">Lightning Fast</h3>
-                            <p class="text-lg text-slate-600">Transactions clear in less than a second. No more staring
-                                at a loading screen while the driver waits.</p>
-                        </div>
-                        <!-- Decorative visual -->
-                        <div
-                            class="absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4 w-64 h-64 bg-slate-50 rounded-full border-[16px] border-slate-100 group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                    </div>
-
-                    <!-- Small Box 1 -->
-                    <div
-                        class="bg-white rounded-3xl p-8 border border-slate-200 flex flex-col justify-between group reveal-up delay-100">
-                        <div
-                            class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 mb-4 group-hover:bg-[#00C4B5] group-hover:text-white transition-colors">
-                            <i data-lucide="history" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-semibold font-display text-slate-900 mb-1">Clear History</h3>
-                            <p class="text-base text-slate-600">Track every ride and spend with simple receipts.</p>
-                        </div>
-                    </div>
-
-                    <!-- Small Box 2 -->
-                    <div
-                        class="bg-slate-900 rounded-3xl p-8 border border-slate-800 flex flex-col justify-between group reveal-up">
-                        <div
-                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white mb-4">
-                            <i data-lucide="lock" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-semibold font-display text-white mb-1">Bank-level Security</h3>
-                            <p class="text-base text-slate-400">Your funds and data are encrypted and protected.</p>
-                        </div>
-                    </div>
-
-                    <!-- Large Box 2 -->
-                    <div
-                        class="md:col-span-2 bg-[#00C4B5] rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between overflow-hidden relative group reveal-up delay-100">
-                        <div class="relative z-10 md:w-1/2 text-white">
-                            <h3 class="text-2xl font-semibold font-display mb-2">Zero Network Issues</h3>
-                            <p class="text-lg text-white/80">Designed to work seamlessly even in areas of campus with
-                                patchy network coverage.</p>
-                        </div>
-                        <div class="mt-8 md:mt-0 relative w-full md:w-1/2 h-full flex items-center justify-end">
-                            <div
-                                class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl transform rotate-3 group-hover:rotate-0 transition-transform duration-500 w-64">
-                                <div class="flex items-center justify-between mb-3">
-                                    <div class="w-8 h-8 rounded-full bg-white/20 animate-pulse"></div>
-                                    <div class="w-16 h-4 rounded bg-white/20"></div>
-                                </div>
-                                <div class="w-full h-2 rounded bg-white/20 mb-2"></div>
-                                <div class="w-3/4 h-2 rounded bg-white/20"></div>
-                                <div
-                                    class="mt-4 py-2 bg-white text-[#00C4B5] text-center rounded-lg text-xs font-semibold">
-                                    Payment Sent ✓</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Driver Section (Dark Mode) -->
-        <section class="overflow-hidden text-white bg-[#0F172A] pt-24 pr-6 pb-24 pl-6 relative" id="drivers">
-            <div
-                class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FF9100]/5 rounded-full blur-3xl pointer-events-none">
-            </div>
-
-            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-                <div class="reveal-up">
-                    <div
-                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 mb-6">
-                        <i data-lucide="car" class="w-4 h-4 text-[#FF9100]"></i>
-                        <span class="text-sm font-medium text-slate-300">For Campus Drivers</span>
-                    </div>
-                    <h2 class="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-6">Drive
-                        more.<br>Stress <span class="text-[#FF9100]">less.</span></h2>
-                    <p class="text-lg text-slate-400 mb-10 max-w-lg">Stop worrying about loose change and delayed
-                        transfers. Get paid instantly into your Paypadi driver wallet and withdraw to your bank anytime.
-                    </p>
-
-                    <ul class="space-y-4 mb-10">
-                        <li class="flex items-center gap-3 text-lg text-slate-300">
-                            <div
-                                class="w-6 h-6 rounded-full bg-[#00C4B5]/20 flex items-center justify-center text-[#00C4B5]">
-                                <i data-lucide="check" class="w-4 h-4"></i>
-                            </div>
-                            Instant payment alerts.
-                        </li>
-                        <li class="flex items-center gap-3 text-lg text-slate-300">
-                            <div
-                                class="w-6 h-6 rounded-full bg-[#00C4B5]/20 flex items-center justify-center text-[#00C4B5]">
-                                <i data-lucide="check" class="w-4 h-4"></i>
-                            </div>
-                            Track daily earnings easily.
-                        </li>
-                        <li class="flex items-center gap-3 text-lg text-slate-300">
-                            <div
-                                class="w-6 h-6 rounded-full bg-[#00C4B5]/20 flex items-center justify-center text-[#00C4B5]">
-                                <i data-lucide="check" class="w-4 h-4"></i>
-                            </div>
-                            Zero withdrawal fees to your bank.
-                        </li>
-                    </ul>
-
-                    <button
-                        class="magnetic-btn flex items-center justify-center gap-2 bg-[#FF9100] text-slate-900 px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#E68200] active:scale-95 transition-all">
-                        Join as a Driver <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="relative reveal-up delay-200 h-[400px] flex items-center justify-center">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-tr from-slate-800 to-slate-900 rounded-3xl border border-slate-700 transform rotate-3">
-                    </div>
-                    <div
-                        class="transform flex flex-col bg-slate-800 border-slate-700 border rounded-3xl pt-8 pr-8 pb-8 pl-8 absolute top-0 right-0 bottom-0 left-0 shadow-2xl -rotate-2 items-center justify-center">
-                        <div class="w-20 h-20 bg-slate-700 rounded-full mb-6 flex items-center justify-center">
-                            <i data-lucide="car-front" class="w-10 h-10 text-[#FF9100]"></i>
-                        </div>
-                        <h3 class="text-2xl font-display font-semibold mb-2">Today's Earnings</h3>
-                        <p class="text-5xl font-display font-semibold text-[#00C4B5] mb-8 tracking-tight">₦12,400</p>
-
-                        <div
-                            class="w-full bg-slate-900 rounded-xl p-4 border border-slate-700 flex justify-between items-center">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center">
-                                    <i data-lucide="arrow-down-left" class="w-5 h-5 text-[#00C4B5]"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-medium text-white">Payment Received</p>
-                                    <p class="text-xs text-slate-400">Cab #042</p>
-                                </div>
-                            </div>
-                            <span class="font-semibold text-white">+₦400</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQs -->
-        <section id="faqs" class="py-24 px-6 bg-white">
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-16 reveal-up">
-                    <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 mb-4">Got
-                        questions?</h2>
-                </div>
-
-                <div class="space-y-4 reveal-up delay-100">
-                    <!-- Q1 -->
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden faq-item">
-                        <button
-                            class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn bg-white hover:bg-slate-50 transition-colors">
-                            <span class="text-lg font-semibold font-display text-slate-900">How do I top up my
-                                wallet?</span>
-                            <i data-lucide="plus"
-                                class="w-5 h-5 text-slate-400 transition-transform duration-300 icon"></i>
-                        </button>
-                        <div class="faq-content bg-slate-50">
-                            <p class="px-6 pb-5 text-lg text-slate-600">It’s just like a normal transfer. Send money to
-                                your unique Paypadi account number, or link your debit card for instant top-ups.</p>
-                        </div>
-                    </div>
-
-                    <!-- Q2 -->
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden faq-item">
-                        <button
-                            class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn bg-white hover:bg-slate-50 transition-colors">
-                            <span class="text-lg font-semibold font-display text-slate-900">What if there is poor
-                                network on campus?</span>
-                            <i data-lucide="plus"
-                                class="w-5 h-5 text-slate-400 transition-transform duration-300 icon"></i>
-                        </button>
-                        <div class="faq-content bg-slate-50">
-                            <div class="px-6 pb-5 text-lg text-slate-600">
-                                <p class="mb-3">We know campus network can be shaky. Paypadi is highly optimized to
-                                    process payments with almost zero data.</p>
-                                <span
-                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF9100]/10 border border-[#FF9100]/20 text-[#FF9100] text-xs font-semibold">
-                                    🚀 USSD Offline Payments – Coming Soon
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Q3 -->
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden faq-item">
-                        <button
-                            class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn bg-white hover:bg-slate-50 transition-colors">
-                            <span class="text-lg font-semibold font-display text-slate-900">Are there any hidden
-                                charges?</span>
-                            <i data-lucide="plus"
-                                class="w-5 h-5 text-slate-400 transition-transform duration-300 icon"></i>
-                        </button>
-                        <div class="faq-content bg-slate-50">
-                            <p class="px-6 pb-5 text-lg text-slate-600">No hidden fees, ever. We charge a tiny,
-                                transparent ₦5 convenience fee per ride to keep the platform running. A ₦200 cab ride
-                                costs exactly ₦205. No surprises.</p>
-                        </div>
-                    </div>
-
-                    <!-- Q4 -->
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden faq-item">
-                        <button
-                            class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn bg-white hover:bg-slate-50 transition-colors">
-                            <span class="text-lg font-semibold font-display text-slate-900">How do drivers know I've
-                                paid?</span>
-                            <i data-lucide="plus"
-                                class="w-5 h-5 text-slate-400 transition-transform duration-300 icon"></i>
-                        </button>
-                        <div class="faq-content bg-slate-50">
-                            <p class="px-6 pb-5 text-lg text-slate-600">They hear it instantly! The driver’s app plays a
-                                loud 'cash register' sound and shows a big green checkmark the second you pay.</p>
-                        </div>
-                    </div>
-
-                    <!-- Q5 -->
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden faq-item">
-                        <button
-                            class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none faq-btn bg-white hover:bg-slate-50 transition-colors">
-                            <span class="text-lg font-semibold font-display text-slate-900">Can I use Paypadi
-                                off-campus?</span>
-                            <i data-lucide="plus"
-                                class="w-5 h-5 text-slate-400 transition-transform duration-300 icon"></i>
-                        </button>
-                        <div class="faq-content bg-slate-50">
-                            <p class="px-6 pb-5 text-lg text-slate-600">Right now, we are 100% focused on making campus
-                                commutes seamless. We partner directly with registered campus transport unions to ensure
-                                your safety. City-wide rides are on our roadmap!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Final CTA -->
-        <section class="py-24 px-6 bg-[#00C4B5] text-white relative overflow-hidden">
-            <div class="absolute inset-0 opacity-10"
-                style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;">
-            </div>
-
-            <div class="max-w-4xl mx-auto text-center relative z-10 reveal-up">
-                <h2 class="font-display text-5xl md:text-6xl font-semibold tracking-tight mb-8">Ready to ride?</h2>
-                <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl mx-auto">Download Paypadi today and
-                    experience the easiest way to pay for rides on campus.</p>
-
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <button
-                        class="magnetic-btn flex items-center justify-center gap-3 bg-slate-900 text-white px-8 py-5 rounded-full text-xl font-semibold hover:bg-slate-800 active:scale-95 transition-all">
-                        <iconify-icon icon="ic:baseline-apple" class="w-6 h-6"></iconify-icon>
-                        App Store
-                    </button>
-                    <button
-                        class="magnetic-btn flex items-center justify-center gap-3 bg-white text-slate-900 px-8 py-5 rounded-full text-xl font-semibold hover:bg-slate-50 active:scale-95 transition-all">
-                        <iconify-icon icon="ion:logo-google-playstore" class="w-5 h-5 text-slate-900"></iconify-icon>
-                        Google Play
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Global Footer -->
-    <footer class="bg-white border-t border-slate-200 pt-16 pb-8 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
-                <!-- Brand -->
-                <div class="lg:col-span-2">
-                    <!-- Logo replaced with uploaded official logo -->
-                    <a href="#" class="flex items-center gap-2 mb-6">
-                        <img src="assets/images/logo.jpg" alt="Paypadi Logo" class="h-8 w-auto">
-                    </a>
-                    <p class="text-lg text-slate-500 mb-6 max-w-sm">Moving campuses forward with instant, secure, and
-                        hassle-free ride payments.</p>
-                    <div class="flex gap-4 text-slate-400">
-                        <a href="#" class="hover:text-[#00C4B5] transition-colors"><i data-lucide="twitter"
-                                class="w-5 h-5"></i></a>
-                        <a href="#" class="hover:text-[#00C4B5] transition-colors"><i data-lucide="instagram"
-                                class="w-5 h-5"></i></a>
-                        <a href="#" class="hover:text-[#00C4B5] transition-colors"><i data-lucide="linkedin"
-                                class="w-5 h-5"></i></a>
-                    </div>
-                </div>
-
-                <!-- Links -->
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Product</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">Download
-                                App</a></li>
-                        <li><a href="#drivers"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">For Drivers</a>
-                        </li>
-                        <li><a href="#how-it-works"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">How it Works</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Support</h4>
-                    <ul class="space-y-3">
-                        <li><a href="https://wa.me/2348135975351"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">Contact Us</a>
-                        </li>
-                        <li><a href="https://wa.me/2348135975351"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">WhatsApp
-                                Support</a></li>
-                        <li><a href="#faqs"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">FAQs</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Contact</h4>
-                    <ul class="space-y-3">
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="map-pin" class="w-5 h-5 text-[#00C4B5] shrink-0 mt-0.5"></i>
-                            <span class="text-slate-500 text-sm leading-relaxed">1 ORITESHEJOLOMI THOMAS CRESCENT,
-                                LAGOS, LAGOS STATE</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i data-lucide="phone" class="w-5 h-5 text-[#00C4B5] shrink-0"></i>
-                            <a href="tel:+2348135975351"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-sm">08135975351</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Legal</h4>
-                    <ul class="space-y-3">
-                        <li><a href="legal.html#privacy"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">Privacy
-                                Policy</a></li>
-                        <li><a href="legal.html#terms"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">Terms of
-                                Service</a></li>
-                        <li><a href="legal.html#delete-account"
-                                class="text-slate-500 hover:text-[#00C4B5] transition-colors text-base">Account
-                                Deletion</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div
-                class="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4">
-                <p class="text-sm text-slate-400">© 2026 Paypadi. All rights reserved.</p>
-                <div class="flex flex-col sm:flex-row items-center gap-6">
-                    <div class="flex items-center gap-4 text-slate-300">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        <span class="text-xs font-medium uppercase tracking-wider">Secure SSL 256-bit</span>
-                    </div>
-
-                    <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
-
-                    <!-- Added Paystack Trust Indicator -->
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm font-medium text-slate-500">Securely powered by Paystack</span>
-                        <iconify-icon icon="simple-icons:paystack" class="text-[#0BA4DB] text-xl"></iconify-icon>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Floating WhatsApp CTA -->
-    <a href="https://wa.me/2348135975351" target="_blank"
-        class="fixed bottom-8 right-8 z-[100] group flex items-center gap-3">
-        <div
-            class="bg-white px-4 py-2 rounded-xl shadow-lg border border-slate-100 text-slate-900 text-sm font-semibold opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
-            Need help? Message us instantly.
-        </div>
-        <div
-            class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all duration-300">
-            <iconify-icon icon="logos:whatsapp-icon" class="text-3xl"></iconify-icon>
-        </div>
-    </a>
-
-    <script>
-        lucide.createIcons({
-            strokeWidth: 1.5
-        });
-
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 10) {
-                header.classList.add('shadow-sm');
-                header.classList.replace('bg-white/80', 'bg-white/90');
-            } else {
-                header.classList.remove('shadow-sm');
-                header.classList.replace('bg-white/90', 'bg-white/80');
-            }
-        });
-
-        const revealElements = document.querySelectorAll('.reveal-up');
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            root: null,
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        const magneticBtns = document.querySelectorAll('.magnetic-btn');
-
-        magneticBtns.forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const h = rect.width / 2;
-                const v = rect.height / 2;
-
-                const x = e.clientX - rect.left - h;
-                const y = e.clientY - rect.top - v;
-
-                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
-            });
-
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = `translate(0px, 0px)`;
-            });
-        });
-
-        const faqBtns = document.querySelectorAll('.faq-btn');
-
-        faqBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const content = btn.nextElementSibling;
-                const icon = btn.querySelector('.icon');
-
-                document.querySelectorAll('.faq-content').forEach(otherContent => {
-                    if (otherContent !== content && otherContent.style.maxHeight) {
-                        otherContent.style.maxHeight = null;
-                        otherContent.previousElementSibling.querySelector('.icon').style.transform = 'rotate(0deg)';
-                    }
-                });
-
-                if (content.style.maxHeight) {
-                    content.style.maxHeight = null;
-                    icon.style.transform = 'rotate(0deg)';
-                } else {
-                    content.style.maxHeight = content.scrollHeight + "px";
-                    icon.style.transform = 'rotate(45deg)';
-                }
-            });
-        });
-    </script>
-
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Paypadi home">
+    <svg viewBox="16.577 9.058 66.846 74.477" aria-hidden="true"><use href="#p-top"/><use href="#p-bot"/></svg>Paypadi
+  </a>
+  <nav aria-label="Main">
+    <a class="link hide-s" href="#how-it-works">How it works</a>
+    <a class="link hide-s" href="#fares">Fares</a>
+    <a class="link hide-s" href="#drivers">Drivers</a>
+    <a class="link hide-s" href="#faqs">FAQ</a>
+    <a class="btn btn-small" href="#ticket">Get early access</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <svg class="hero-p" viewBox="16.577 9.058 66.846 74.477" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="p-top" d="M16.577 39L16.577 10.279L31.839 10.279L33.365 18.724L34.179 18.724Q38.249 13.331 43.692 11.195Q49.135 9.058 55.24 9.058Q63.481 9.058 69.84 12.11Q76.199 15.163 79.811 21.369Q83.423 27.576 83.423 37.14Q83.423 38.086 83.388 39L64.37 39Q64.397 38.534 64.397 38.055L64.397 36.326Q64.397 32.358 62.769 29.356Q61.141 26.355 57.885 24.727Q54.629 23.099 49.847 23.099Q45.065 23.099 41.81 24.828Q38.554 26.558 36.926 29.61Q35.298 32.663 35.298 36.834L35.298 37.445Q35.298 38.24 35.36 39Z"/>
+      <path id="p-bot" d="M16.577 83.535L16.577 46L37.773 46Q38.309 46.731 38.961 47.365Q40.792 49.145 43.539 50.163Q46.286 51.18 49.949 51.18Q54.731 51.18 57.936 49.501Q60.482 48.168 62.032 46L82.492 46Q81.589 49.881 79.811 52.961Q76.199 59.218 69.942 62.219Q63.685 65.221 55.749 65.221Q52.187 65.221 48.525 64.458Q44.862 63.695 41.657 62.016Q38.452 60.337 36.214 57.692L35.4 57.692L35.4 83.535Z"/>
+    </defs>
+    <use class="p-top" href="#p-top"/>
+    <use class="p-bot" href="#p-bot"/>
+  </svg>
+  <div class="hero-copy">
+    <h1 id="hero-h">Pay your ride<br>in one tap.</h1>
+    <p>Paypadi is a wallet for danfo, keke and campus rides in Lagos. Pay any driver by QR code or cab number, for a flat ₦5.</p>
+    <div class="actions">
+      <a class="btn" href="#ticket">Get early access</a>
+      <a class="link" href="#how-it-works">See how it works</a>
+    </div>
+    <p class="status small"><span class="bullet" aria-hidden="true"></span>In testing now on iPhone and Android.</p>
+  </div>
+</section>
+
+<section class="how" id="how-it-works" aria-label="How it works">
+  <div class="how-fields">
+    <div class="how-clause" aria-live="polite">
+      <h2 id="how-h">First, top up<br>from any bank.</h2>
+      <p class="detail">Every wallet comes with its own bank account number. Send money to it from any bank app and it lands in seconds.</p>
+    </div>
+    <div class="how-ui" data-ui>
+      <img class="on" src="img/app-03-add-money.jpg" width="660" height="1434" alt="Paypadi's Add money screen, showing the wallet's own account number at Titan Trust Bank" loading="lazy">
+      <img src="img/app-04-pay-driver.jpg" width="660" height="1434" alt="Paying driver Emeka Okafor, cab KJA204, ₦500, with the ₦5 fee and ₦505 total shown before paying" loading="lazy">
+      <img src="img/app-09-success.jpg" width="660" height="1434" alt="Payment done: ₦500 sent to Emeka Okafor, ₦5 Paypadi fee, ₦505 total" loading="lazy">
+      <img src="img/app-05-receipt.jpg" width="660" height="1434" alt="A Paypadi receipt with the fare, the fee, the total and the wallet balance after" loading="lazy">
+    </div>
+  </div>
+  <div class="how-slider">
+    <label class="sr" for="how-range">Step</label>
+    <div class="track"><span class="fill"></span><input id="how-range" type="range" min="0" max="3" step="1" value="0" aria-valuetext="Top up"></div>
+    <div class="stops">
+      <button type="button" data-step="0" aria-current="step">Top up</button>
+      <button type="button" data-step="1">Find the driver</button>
+      <button type="button" data-step="2">Pay</button>
+      <button type="button" data-step="3">Keep the receipt</button>
+    </div>
+  </div>
+</section>
+
+<section class="fares" id="fares" data-mode="rider" aria-labelledby="fares-h">
+  <div class="fares-copy" data-reveal>
+    <h2 id="fares-h">Fares for <span class="swap">riders</span></h2>
+    <p class="fares-sub">Pick a fare and see what you pay. Switch to Driver to see what lands on the other side.</p>
+    <div class="chips" role="group" aria-label="Fare">
+      <button type="button" data-fare="100" aria-pressed="false">₦100</button>
+      <button type="button" data-fare="200" aria-pressed="true">₦200</button>
+      <button type="button" data-fare="300" aria-pressed="false">₦300</button>
+      <button type="button" data-fare="500" aria-pressed="false">₦500</button>
+      <label>Other <input id="fare-input" type="number" inputmode="numeric" min="50" max="20000" step="50" value="200" aria-label="Fare in naira"></label>
+    </div>
+    <div class="readout" data-ui aria-live="polite">
+      <table>
+        <tr><td class="r1">Fare</td><td id="o-fare">₦200.00</td></tr>
+        <tr><td class="r2">Paypadi fee</td><td id="o-fee">₦5.00</td></tr>
+        <tr class="total"><td class="r3">You pay</td><td id="o-total">₦205.00</td></tr>
+      </table>
+      <div class="sms">
+        <p class="small">SMS alert, if you switch it on (₦6 each):</p>
+        <p class="bubble" id="o-sms">Paypadi: Tolu Adeyemi sent you N200.00. Balance: N4,194.00</p>
+        <p class="note">Example for a driver who had ₦4,000 before this fare. The balance in the text is after the ₦6 alert.</p>
+      </div>
+    </div>
+  </div>
+  <div class="switch" data-ui role="radiogroup" aria-label="Show fares for">
+    <button type="button" role="radio" aria-checked="true" data-mode="rider">Rider</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="driver">Driver</button>
+  </div>
+</section>
+
+<section class="features" aria-labelledby="features-h">
+  <h2 id="features-h" class="sr">What Paypadi does</h2>
+  <div data-reveal>
+    <p class="statement">Send money to any phone number<span class="slot"><img class="home" src="img/app-02-home.jpg" width="660" height="1434" alt="" loading="lazy"></span>, pay a danfo<span class="slot"><img class="mid" src="img/danfo-conductors.jpg" width="1600" height="1198" alt="" loading="lazy"></span> driver by cab number, and keep a receipt<span class="slot"><img class="rcpt" src="img/app-05-receipt.jpg" width="660" height="1434" alt="" loading="lazy"></span> for every naira.</p>
+  </div>
+  <div class="features-more" data-reveal>
+    <div>
+      <p>Your Paypadi account number is your phone number, so a friend can pay you back without asking for bank details. Bring them in and you both get ₦200 after their first ₦1,000 in rides.</p>
+      <a class="btn" href="#fares">Work out a fare</a>
+    </div>
+    <ul>
+      <li><span class="bullet" aria-hidden="true"></span>Lock it with Face ID, fingerprint or a PIN</li>
+      <li><span class="bullet" aria-hidden="true"></span>Save the people you pay often</li>
+      <li><span class="bullet" aria-hidden="true"></span>Shows your last balance on a weak network</li>
+      <li><span class="bullet" aria-hidden="true"></span>Receipts as PDF or image, ready to share</li>
+      <li><span class="bullet" aria-hidden="true"></span>Report a problem from the app, straight to us</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-label="Lagos stops">
+  <figure class="shutter">
+    <img src="img/danfo-ijora.jpg" width="1600" height="1054" alt="Yellow danfo buses on the road at Ijora Badia, Lagos" loading="lazy">
+  </figure>
+  <div class="stripe" aria-hidden="true">
+    <div class="marquee">
+      <span>CMS</span><span class="bullet"></span><span>Obalende</span><span class="bullet"></span><span>Yaba</span><span class="bullet"></span><span>Unilag gate</span><span class="bullet"></span><span>Ojuelegba</span><span class="bullet"></span><span>Oshodi</span><span class="bullet"></span><span>Ikeja Along</span><span class="bullet"></span><span>Berger</span><span class="bullet"></span><span>Iyana Ipaja</span><span class="bullet"></span><span>Lekki Phase 1</span><span class="bullet"></span>
+      <span>CMS</span><span class="bullet"></span><span>Obalende</span><span class="bullet"></span><span>Yaba</span><span class="bullet"></span><span>Unilag gate</span><span class="bullet"></span><span>Ojuelegba</span><span class="bullet"></span><span>Oshodi</span><span class="bullet"></span><span>Ikeja Along</span><span class="bullet"></span><span>Berger</span><span class="bullet"></span><span>Iyana Ipaja</span><span class="bullet"></span><span>Lekki Phase 1</span><span class="bullet"></span>
+    </div>
+  </div>
+  <p class="credit">Photo: Omoeko Media, <a href="https://commons.wikimedia.org/w/index.php?curid=82736271" rel="noopener">CC BY-SA 4.0</a></p>
+</section>
+
+<section class="drivers" id="drivers" aria-labelledby="drivers-h">
+  <div class="panel">
+    <h2 id="drivers-h">Every fare lands in full.</h2>
+    <figure class="p-photo">
+      <img src="img/danfo-driver.jpg" width="1600" height="1060" alt="A danfo driver in Lagos standing at the open door of his yellow bus" loading="lazy">
+      <figcaption>A danfo driver in Lagos. Photo: ItunuIjila, <a href="https://commons.wikimedia.org/w/index.php?curid=80037166" rel="noopener">CC BY-SA 4.0</a>, cropped.</figcaption>
+    </figure>
+    <div class="blocks" data-reveal>
+      <div>
+        <h3>Paid in a second</h3>
+        <p>Riders pay you by your cab number or by the QR code on your phone. Drivers pay no fee to receive, so a ₦200 fare is ₦200 in your wallet, with a push alert as it lands.</p>
+        <ul>
+          <li><span class="bullet" aria-hidden="true"></span>Set a fixed fare on your QR, or take any amount</li>
+          <li><span class="bullet" aria-hidden="true"></span>SMS alerts for ₦6 each, only if you want them</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Paid out at 11pm</h3>
+        <p>Withdraw to your bank whenever you like. Or switch on the nightly payout: when your balance is ₦1,000 or more, the day's fares go to your bank at 11pm. The bank fee is ₦10 up to ₦5,000, ₦25 up to ₦50,000 and ₦50 above.</p>
+      </div>
+      <a class="btn btn-amber" href="#ticket">Sign up as a driver</a>
+    </div>
+  </div>
+</section>
+
+<section class="safety" id="safety" aria-labelledby="safety-h">
+  <div class="tiles" data-reveal>
+    <div class="tile tile-head">
+      <h2 id="safety-h">Where your<br>money sits</h2>
+      <p>Paypadi keeps the books. Licensed partners hold the money and move it.</p>
+    </div>
+    <div class="tile"><p class="name">Paystack</p><p>Gives every wallet its own bank account number and sends payouts to your bank.</p></div>
+    <div class="tile"><p class="name">Titan Trust Bank</p><p>The bank that issues the account your top-ups are sent to.</p></div>
+    <div class="tile"><p class="name">Double entry</p><p>Every naira that leaves one wallet arrives in another. Balances always add up.</p></div>
+    <div class="tile"><p class="name">Termii</p><p>Sends the one-time code you need to sign in on a new phone.</p></div>
+    <div class="tile"><p class="name">₦5, shown first</p><p>The fee is on screen before you confirm, and on the receipt after.</p></div>
+    <div class="tile"><p class="name">Cablink</p><p>Paypadi is the payment side of Cablink, the campus ride network.</p></div>
+  </div>
+</section>
+
+<section class="faq" id="faqs" aria-labelledby="faq-h">
+  <div class="faq-inner">
+    <h2 id="faq-h" data-reveal><span>Questions riders ask</span></h2>
+    <div class="cards">
+      <div class="card open" style="--i:0">
+        <span class="tab" aria-hidden="true">Fees</span>
+        <button type="button" aria-expanded="true" aria-controls="a0" id="q0">What does Paypadi cost?</button>
+        <div class="answer" id="a0" role="region" aria-labelledby="q0"><div><p>Riders pay ₦5 on each fare or transfer they send. Receiving money is free. Paystack takes 1% of a bank top-up, at most ₦300, and the app shows it before you send. Drivers can turn on SMS alerts for ₦6 each and pay their bank's fee when they withdraw.</p></div></div>
+      </div>
+      <div class="card" style="--i:1">
+        <span class="tab" aria-hidden="true">Drivers</span>
+        <button type="button" aria-expanded="false" aria-controls="a1" id="q1">How do I start taking fares?</button>
+        <div class="answer" id="a1" role="region" aria-labelledby="q1"><div><p>Sign up as a driver with your cab number and your bank details. We check each driver before the account goes live. After that, riders pay you by cab number or QR code and you can withdraw, or wait for the 11pm payout.</p></div></div>
+      </div>
+      <div class="card" style="--i:2">
+        <span class="tab" aria-hidden="true">Safety</span>
+        <button type="button" aria-expanded="false" aria-controls="a2" id="q2">Is my money safe?</button>
+        <div class="answer" id="a2" role="region" aria-labelledby="q2"><div><p>Top-ups go to a bank account issued through Paystack, a licensed payment company, and every movement is written to a ledger that has to balance. Signing in on a new phone needs a code by SMS, and you can lock the app with Face ID, fingerprint or a PIN.</p></div></div>
+      </div>
+      <div class="card" style="--i:3">
+        <span class="tab" aria-hidden="true">Network</span>
+        <button type="button" aria-expanded="false" aria-controls="a3" id="q3">What if my network drops?</button>
+        <div class="answer" id="a3" role="region" aria-labelledby="q3"><div><p>The app keeps your last balance and history on the phone and tells you it is offline. A payment only happens once it reaches us, and you get a receipt when it does.</p></div></div>
+      </div>
+      <div class="card" style="--i:4">
+        <span class="tab" aria-hidden="true">Account</span>
+        <button type="button" aria-expanded="false" aria-controls="a4" id="q4">Is my account number my phone number?</button>
+        <div class="answer" id="a4" role="region" aria-labelledby="q4"><div><p>Inside Paypadi, yes: anyone with the app can send to your phone number. To top up from a bank, use the separate account number on the Add money screen.</p></div></div>
+      </div>
+      <div class="card" style="--i:5">
+        <span class="tab" aria-hidden="true">Help</span>
+        <button type="button" aria-expanded="false" aria-controls="a5" id="q5">Something went wrong. Who do I tell?</button>
+        <div class="answer" id="a5" role="region" aria-labelledby="q5"><div><p>Tap Report a problem in the app, on any receipt or in Settings. It comes straight to our phone. You can also WhatsApp us on <a href="https://wa.me/2348135975351">0813 597 5351</a> or email <a href="mailto:damilolash@gmail.com">damilolash@gmail.com</a>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ticket-wrap" id="ticket" aria-labelledby="ticket-h">
+  <div class="ticket" data-reveal>
+    <div class="stub">
+      <h2 id="ticket-h">Get on<br>board</h2>
+      <div>
+        <p>Paypadi is in testing on iPhone and Android. Leave your details and we will send you an invite when there is a seat.</p>
+        <p class="fine">This opens WhatsApp with your message to 0813 597 5351. Nothing is stored on this site.</p>
+      </div>
+    </div>
+    <form id="ticket-form" novalidate>
+      <label class="sr" for="t-name">Your name</label>
+      <input id="t-name" name="name" autocomplete="name" placeholder="Your name" required>
+      <label class="sr" for="t-phone">Phone number</label>
+      <input id="t-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number" required>
+      <label class="sr" for="t-role">I want to</label>
+      <select id="t-role" name="role">
+        <option value="pay for rides">I want to pay for rides</option>
+        <option value="take fares as a driver">I drive and want to take fares</option>
+      </select>
+      <label class="sr" for="t-route">Campus or route</label>
+      <input id="t-route" name="route" placeholder="Campus or route, e.g. Yaba to CMS">
+      <button class="btn btn-amber" type="submit">Send on WhatsApp</button>
+      <p class="msg" id="t-msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <svg class="mark" viewBox="0 0 1400 330" role="img" aria-label="Paypadi">
+    <g font-family="Display, Archivo, sans-serif" font-weight="800" font-size="190" text-anchor="middle" fill="#1A1714">
+      <rect x="0" y="59" width="193" height="271" fill="#F39200"/><text x="96.5" y="302">P</text>
+      <rect x="201" y="0" width="193" height="330" fill="#F4F1EC"/><text x="297.5" y="302">A</text>
+      <rect x="402" y="99" width="193" height="231" fill="#F39200"/><text x="498.5" y="302">Y</text>
+      <rect x="603" y="33" width="193" height="297" fill="#E8E2D8"/><text x="699.5" y="302">P</text>
+      <rect x="804" y="119" width="193" height="211" fill="#F39200"/><text x="900.5" y="302">A</text>
+      <rect x="1005" y="0" width="193" height="330" fill="#F4F1EC"/><text x="1101.5" y="302">D</text>
+      <rect x="1206" y="73" width="194" height="257" fill="#F39200"/><text x="1303" y="302">I</text>
+    </g>
+    <rect x="0" y="218" width="1400" height="16" fill="#1A1714"/>
+  </svg>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h3>Paypadi</h3>
+      <a href="#how-it-works">How it works</a>
+      <a href="#fares">Fares</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#safety">Safety</a>
+    </div>
+    <div class="foot-col">
+      <h3>Help</h3>
+      <a href="#faqs">Questions</a>
+      <a href="https://wa.me/2348135975351">WhatsApp us</a>
+      <a href="mailto:damilolash@gmail.com">Email us</a>
+      <a href="#ticket">Early access</a>
+    </div>
+    <div class="foot-col">
+      <h3>Legal</h3>
+      <a href="legal.html#privacy">Privacy policy</a>
+      <a href="legal.html#terms">Terms of use</a>
+      <a href="legal.html#delete-account">Delete your account</a>
+    </div>
+    <div class="foot-col">
+      <h3>Part of</h3>
+      <a href="#safety">Cablink</a>
+    </div>
+    <div class="foot-contact">
+      <p>1 Oriteshejolomi Thomas Crescent,<br>Lagos, Lagos State, Nigeria</p>
+      <p><a href="https://wa.me/2348135975351">0813 597 5351</a> on WhatsApp<br><a href="mailto:damilolash@gmail.com">damilolash@gmail.com</a></p>
+    </div>
+    <p class="credits">Photographs from Wikimedia Commons, cropped and shared under the same licence, CC BY-SA 4.0: “Yellow danfo buses at Ijora badia, Lagos” by Omoeko Media (<a href="https://commons.wikimedia.org/w/index.php?curid=82736271">source</a>); “Conductors commuting on the popular Yellow of Lagos - Danfo” by Eromonsele Emmanuel Oigiagbe (<a href="https://commons.wikimedia.org/w/index.php?curid=88749818">source</a>); “Yellow LAGOS BUS” by ItunuIjila (<a href="https://commons.wikimedia.org/w/index.php?curid=80037166">source</a>). <a href="https://creativecommons.org/licenses/by-sa/4.0/">Licence</a>. The people shown are not Paypadi users or staff. App screens are from Paypadi with sample names.</p>
+  </div>
+  <div class="foot-end">
+    <p>© 2026 Paypadi</p>
+    <a class="btn btn-amber btn-small" href="#main">Back to top</a>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
 </body>
-
 </html>

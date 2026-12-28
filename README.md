@@ -1,6 +1,8 @@
 # Paypadi Website 2
 Cab Payment App
 
+The site is static: `index.html`, `legal.html`, `site.css`, `site.js`, `fonts/` and `img/`. Vercel deploys `main` to production, so this repository is the source of the live site. Push changes here rather than deploying a local folder with the Vercel CLI, or the next push from GitHub will replace them. `.vercelignore` keeps `assets/` (the old site's images) out of the deployment.
+
 ## Pay links from QR codes
 
 The QR stickers in cabs hold `https://paypadi-website-main.vercel.app/pay?u=<driver id>`.

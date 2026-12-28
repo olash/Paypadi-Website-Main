@@ -1,411 +1,182 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en-NG">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legal | Paypadi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F8FAFC;
-        }
-        h1, h2, h3, h4, h5, h6, .font-display {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        
-        .tab-content {
-            display: none;
-            opacity: 0;
-            transition: opacity 0.3s ease-in-out;
-        }
-        
-        .tab-content.active {
-            display: block;
-            opacity: 1;
-        }
-
-        /* Glassmorphism for sticky nav elements */
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        /* Tab Nav active state custom styles */
-        .tab-btn.active {
-            color: #008080;
-            background-color: rgba(0, 128, 128, 0.1);
-            border-left-color: #008080; /* desktop */
-            border-bottom-color: #008080; /* mobile */
-        }
-        @media (min-width: 768px) {
-            .tab-btn.active {
-                border-bottom-color: transparent;
-            }
-        }
-        
-        /* Mobile tab scrollbar hide */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paypadi · Privacy, terms and account deletion</title>
+<meta name="description" content="Paypadi's privacy policy, terms of use and how to delete your account.">
+<meta name="theme-color" content="#F39200">
+<link rel="icon" href="img/favicon-32.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/app-icon-512.png">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="text-slate-800 antialiased selection:bg-[#008080] selection:text-white flex flex-col min-h-screen">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- Global Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-slate-100/50 transition-all duration-300 bg-white/80" id="header">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <!-- Logo replaced with uploaded official logo -->
-            <a href="index.html" class="flex items-center gap-2 group">
-                <img src="assets/images/logo.jpg" alt="Paypadi Logo" class="h-8 w-auto transform group-hover:scale-105 transition-transform duration-300">
-            </a>
+<header class="top legal-top">
+  <a class="brand" href="./" aria-label="Paypadi home">
+    <svg viewBox="16.577 9.058 66.846 74.477" aria-hidden="true"><path d="M16.577 39L16.577 10.279L31.839 10.279L33.365 18.724L34.179 18.724Q38.249 13.331 43.692 11.195Q49.135 9.058 55.24 9.058Q63.481 9.058 69.84 12.11Q76.199 15.163 79.811 21.369Q83.423 27.576 83.423 37.14Q83.423 38.086 83.388 39L64.37 39Q64.397 38.534 64.397 38.055L64.397 36.326Q64.397 32.358 62.769 29.356Q61.141 26.355 57.885 24.727Q54.629 23.099 49.847 23.099Q45.065 23.099 41.81 24.828Q38.554 26.558 36.926 29.61Q35.298 32.663 35.298 36.834L35.298 37.445Q35.298 38.24 35.36 39ZM16.577 83.535L16.577 46L37.773 46Q38.309 46.731 38.961 47.365Q40.792 49.145 43.539 50.163Q46.286 51.18 49.949 51.18Q54.731 51.18 57.936 49.501Q60.482 48.168 62.032 46L82.492 46Q81.589 49.881 79.811 52.961Q76.199 59.218 69.942 62.219Q63.685 65.221 55.749 65.221Q52.187 65.221 48.525 64.458Q44.862 63.695 41.657 62.016Q38.452 60.337 36.214 57.692L35.4 57.692L35.4 83.535Z"/></svg>Paypadi
+  </a>
+  <nav aria-label="Main">
+    <a class="link hide-s" href="./#how-it-works">How it works</a>
+    <a class="link hide-s" href="./#faqs">FAQ</a>
+    <a class="btn btn-small" href="https://wa.me/2348135975351">WhatsApp us</a>
+  </nav>
+</header>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="index.html#how-it-works" class="hover:text-[#008080] transition-colors text-base font-medium text-slate-600">How it Works</a>
-                <a href="index.html#drivers" class="hover:text-[#008080] transition-colors text-base font-medium text-slate-600">Drivers</a>
-                <a href="index.html#safety" class="hover:text-[#008080] transition-colors text-base font-medium text-slate-600">Safety</a>
-                <a href="index.html#faqs" class="hover:text-[#008080] transition-colors text-base font-medium text-slate-600">FAQs</a>
-            </nav>
+<main id="main" class="legal">
+  <nav aria-label="On this page">
+    <a href="#privacy"><span class="bullet" aria-hidden="true"></span>Privacy policy</a>
+    <a href="#terms"><span class="bullet" aria-hidden="true"></span>Terms of use</a>
+    <a href="#delete-account"><span class="bullet" aria-hidden="true"></span>Delete your account</a>
+  </nav>
 
-            <!-- CTA -->
-            <div class="flex items-center">
-                <button class="hidden md:flex hover:bg-slate-800 active:scale-95 transition-all text-base font-semibold text-white bg-slate-900 rounded-full pt-3 pr-6 pb-3 pl-6 shadow-sm items-center justify-center">Get the App</button>
-                <button class="md:hidden p-2 text-slate-900">
-                    <i data-lucide="menu"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+  <article>
+    <h1>The fine print</h1>
+    <p class="updated">Last updated 22 October 2026.</p>
+    <p class="intro">How Paypadi handles your data, the rules for using it, and how to leave. Written to be read. If anything is unclear, WhatsApp us on <a href="https://wa.me/2348135975351">0813 597 5351</a> or email <a href="mailto:damilolash@gmail.com">damilolash@gmail.com</a>.</p>
 
-    <main class="flex-grow pt-28 pb-20 px-6 max-w-7xl mx-auto w-full flex flex-col md:flex-row gap-12 relative">
-        
-        <!-- Mobile/Desktop Navigation -->
-        <aside class="md:w-64 flex-shrink-0">
-            <div class="md:sticky md:top-28 glass-nav rounded-2xl md:bg-white md:border border-slate-200 md:shadow-sm overflow-hidden z-40 sticky top-20 -mx-6 px-6 pb-2 md:mx-0 md:px-0 md:pb-0 mb-8 md:mb-0">
-                <nav class="flex md:flex-col overflow-x-auto no-scrollbar py-2 md:py-4 gap-2 md:gap-0" id="legal-tabs">
-                    <button data-target="privacy" class="tab-btn active flex items-center gap-3 px-4 md:px-6 py-3 text-sm md:text-base font-semibold text-slate-600 hover:bg-slate-50 transition-colors border-b-2 md:border-b-0 md:border-l-4 border-transparent whitespace-nowrap">
-                        <i data-lucide="shield" class="w-5 h-5"></i> Privacy Policy
-                    </button>
-                    <button data-target="terms" class="tab-btn flex items-center gap-3 px-4 md:px-6 py-3 text-sm md:text-base font-semibold text-slate-600 hover:bg-slate-50 transition-colors border-b-2 md:border-b-0 md:border-l-4 border-transparent whitespace-nowrap">
-                        <i data-lucide="file-text" class="w-5 h-5"></i> Terms of Service
-                    </button>
-                    <button data-target="delete-account" class="tab-btn flex items-center gap-3 px-4 md:px-6 py-3 text-sm md:text-base font-semibold text-slate-600 hover:bg-slate-50 transition-colors border-b-2 md:border-b-0 md:border-l-4 border-transparent whitespace-nowrap">
-                        <i data-lucide="user-x" class="w-5 h-5"></i> Account Deletion
-                    </button>
-                </nav>
-            </div>
-        </aside>
+    <section id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Privacy policy</h2>
+      <p>Paypadi (“we”) runs the Paypadi app and this website from 1 Oriteshejolomi Thomas Crescent, Lagos, Lagos State, Nigeria. We are responsible for the personal data described here, under the Nigeria Data Protection Act 2023.</p>
 
-        <!-- Content Area -->
-        <article class="flex-grow max-w-3xl leading-relaxed text-slate-600">
-            
-            <!-- Privacy Policy -->
-            <section id="privacy" class="tab-content active space-y-8">
-                <div class="border-b border-slate-200 pb-6 mb-8">
-                    <h1 class="font-display text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-4">Privacy Policy</h1>
-                    <p class="text-sm text-slate-500">Last Updated: April 2026</p>
-                </div>
+      <h3>What we collect</h3>
+      <ul class="list">
+        <li><span class="bullet" aria-hidden="true"></span>Your name, phone number and, if you give it, your email address.</li>
+        <li><span class="bullet" aria-hidden="true"></span>For drivers: cab number and the bank account (bank, account number, account name) that payouts go to.</li>
+        <li><span class="bullet" aria-hidden="true"></span>Your wallet activity: top-ups, payments, transfers, withdrawals, fees, notes you add, and the people you save as beneficiaries.</li>
+        <li><span class="bullet" aria-hidden="true"></span>Your settings, such as notification and SMS alert choices, and a push notification token for your phone.</li>
+        <li><span class="bullet" aria-hidden="true"></span>Problem reports you send us, with the app version.</li>
+      </ul>
+      <p>We do not track your location. The camera is used only when you scan a QR code, and nothing from it is saved. Face ID and fingerprint checks happen on your phone; we never receive your face or fingerprint data.</p>
 
-                <div class="prose prose-slate max-w-none">
-                    <p class="text-lg">At Paypadi, your privacy is our priority. This Privacy Policy explains how we collect, use, and protect your information when you use our campus mobility payment app.</p>
+      <h3>What we use it for</h3>
+      <p>To run your wallet and keep its records, to check drivers before their accounts go live, to send sign-in codes, receipts and alerts you asked for, to answer reports, to prevent fraud, and to meet our legal duties. We send promotions only if you turn Promotions on in Settings.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">1. Data Collection</h2>
-                    <p>We collect only the minimum data necessary to provide you with secure and instant ride payments. This includes:</p>
-                    <ul class="list-disc pl-6 space-y-2 mt-4">
-                        <li><strong>Personal Information:</strong> Your name, phone number, email address, and campus ID (to verify your status as a student or staff).</li>
-                        <li><strong>Transaction Data:</strong> Details of payments made through the Paypadi platform, including amounts, timestamps, and the driver's unique ID.</li>
-                    </ul>
+      <h3>Who we share it with</h3>
+      <p>Only with the companies that make the service work, for that purpose alone:</p>
+      <ul class="list">
+        <li><span class="bullet" aria-hidden="true"></span>Paystack and its partner bank, Titan Trust Bank, for your wallet's bank account number, card top-ups and payouts.</li>
+        <li><span class="bullet" aria-hidden="true"></span>Termii, to send sign-in codes and SMS alerts.</li>
+        <li><span class="bullet" aria-hidden="true"></span>Expo, Google Firebase and Apple, to deliver push notifications.</li>
+        <li><span class="bullet" aria-hidden="true"></span>Supabase, which hosts our database and servers.</li>
+      </ul>
+      <p>When you pay someone, they see your name on their alert and receipt. We share data with authorities only when Nigerian law requires it. We never sell your data.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">2. Location Data & Tracking</h2>
-                    <p><strong>We do not track your location in the background.</strong></p>
-                    <p class="mt-2">Unlike traditional ride-hailing apps, Paypadi is a payment layer designed for campus mobility. The passenger app <strong>does not require continuous background GPS tracking</strong> to process rides. Transactions are securely initiated by scanning the driver's unique QR code or manually entering their Cab ID, actively minimizing the location data collected from passengers.</p>
+      <h3>How long we keep it</h3>
+      <p>We keep your data while your account is open. Financial records must be kept for as long as Nigerian financial regulations require, so when you delete your account we remove your sign-in and replace your name and contact details on those records; the transaction records themselves stay, without them.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">3. Third-Party Processors</h2>
-                    <p>We do not sell your data. We share information only with trusted third parties necessary to process your transactions securely. Notably, all card payments and wallet funding are <strong>securely processed by Paystack</strong>, a PCI-DSS certified payment gateway. Paypadi does not store your full card details on our servers.</p>
+      <h3>Your rights</h3>
+      <p>You can ask to see, correct or delete your data, or object to how we use it, by contacting us. If you are unhappy with our answer you can complain to the Nigeria Data Protection Commission.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">4. Data Retention</h2>
-                    <p>We retain your personal data and transaction history only for as long as your account is active, or as required by Nigerian financial regulations. If you choose to delete your account, your data will be permanently erased in accordance with our Account Deletion policy.</p>
+      <h3>Security</h3>
+      <p>Data travels encrypted. Each person can read only their own records. Signing in on a new phone needs a one-time code, and you can lock the app with Face ID, fingerprint or a PIN.</p>
+    </section>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">5. Contact Us</h2>
-                    <p>If you have any questions about this Privacy Policy, please contact our Data Protection Officer at privacy@paypadi.com.</p>
-                </div>
-            </section>
+    <section id="terms" aria-labelledby="terms-h">
+      <h2 id="terms-h">Terms of use</h2>
+      <p>By creating a Paypadi account you agree to these terms.</p>
 
-            <!-- Terms of Service -->
-            <section id="terms" class="tab-content space-y-8">
-                <div class="border-b border-slate-200 pb-6 mb-8">
-                    <h1 class="font-display text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-4">Terms of Service</h1>
-                    <p class="text-sm text-slate-500">Last Updated: April 2026</p>
-                </div>
+      <h3>The service</h3>
+      <p>Paypadi is a wallet for paying transport fares and sending money to other Paypadi users. Your wallet's money is received and paid out through Paystack, a licensed payment company. Paypadi is not a bank.</p>
 
-                <div class="prose prose-slate max-w-none">
-                    <p class="text-lg">Welcome to Paypadi. By accessing or using our application, you agree to be bound by these Terms of Service.</p>
+      <h3>Your account</h3>
+      <p>One account per phone number. Keep your password, PIN and sign-in codes to yourself; anyone who has them can spend from your wallet. Tell us at once if you think someone else has used your account.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">1. The Paypadi Service</h2>
-                    <p>Paypadi provides a digital payment layer that facilitates instant transactions between passengers (students/staff) and independent campus transport unions or drivers. We provide the wallet, the QR scanning technology, and the payment infrastructure.</p>
+      <h3>Fees</h3>
+      <p>Every fee is shown before you confirm, and on the receipt after.</p>
+      <table class="fee-table">
+        <tr><th scope="col">What</th><th scope="col">Fee</th></tr>
+        <tr><td>A fare or transfer sent by a rider</td><td>₦5</td></tr>
+        <tr><td>Receiving money</td><td>Free</td></tr>
+        <tr><td>Top-up by bank transfer (charged by Paystack)</td><td>1% of the amount, at most ₦300</td></tr>
+        <tr><td>Top-up by card (charged by Paystack)</td><td>Shown before you pay</td></tr>
+        <tr><td>SMS alert, drivers who switch it on</td><td>₦6 per alert</td></tr>
+        <tr><td>Withdrawal to a bank, drivers</td><td>₦10 up to ₦5,000; ₦25 up to ₦50,000; ₦50 above</td></tr>
+      </table>
+      <p>If we change a fee we tell you in the app first.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">2. Payment Terms & Fees</h2>
-                    <p>To keep the platform operational, fast, and secure, Paypadi charges a <strong>transparent ₦5 convenience fee</strong> per successful ride payment. For example, if your transport fare is ₦200, exactly ₦205 will be deducted from your wallet. There are no hidden charges, maintenance fees, or surprise deductions.</p>
+      <h3>Drivers</h3>
+      <p>Drivers must give their real cab number and a bank account in their own name. We check each driver before their account can take fares, and we can pause an account that gives false details. Nightly payouts, if switched on, are sent at about 11pm when the balance is ₦1,000 or more, keeping back enough for any SMS alerts.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">3. User Conduct</h2>
-                    <p>You agree to use Paypadi strictly for lawful purposes. You must not:</p>
-                    <ul class="list-disc pl-6 space-y-2 mt-4">
-                        <li>Attempt to defraud drivers or the platform using fake transaction receipts.</li>
-                        <li>Reverse or chargeback wallet-funding transactions after funds have been spent.</li>
-                        <li>Share your PIN or account credentials with third parties.</li>
-                    </ul>
+      <h3>Rides</h3>
+      <p>Paypadi moves money, not people. We are not a transport company and are not responsible for the ride, the driver's conduct or the fare a driver asks. Agree the fare before you pay.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">4. Limitation of Liability</h2>
-                    <div class="bg-[#FFA500]/10 border-l-4 border-[#FFA500] p-4 rounded-r-lg mt-4 text-slate-800">
-                        <strong>Important Notice:</strong> Paypadi is exclusively a financial technology payment layer, <strong>not a transport provider</strong>. 
-                    </div>
-                    <p class="mt-4">We do not own the vehicles, nor do we employ the drivers. We partner with existing campus transport unions. Consequently, Paypadi is not liable for the condition of the vehicles, the conduct of the drivers, delays, accidents, or lost items during your commute. Your transportation agreement is strictly between you and the driver/union.</p>
+      <h3>Mistakes and disputes</h3>
+      <p>Check the name before you pay; a payment to the wrong person cannot always be reversed. If something goes wrong, use Report a problem in the app with the receipt reference and we will look into it.</p>
 
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mt-8 mb-4">5. Termination</h2>
-                    <p>We reserve the right to suspend or terminate your account immediately if we detect fraudulent activity, abuse of the platform, or violation of these Terms.</p>
-                </div>
-            </section>
+      <h3>Using Paypadi properly</h3>
+      <p>Do not use Paypadi for anything illegal, for fraud, to launder money, or to harass anyone. We can suspend or close accounts that do, and we report crimes to the authorities.</p>
 
-            <!-- Account Deletion -->
-            <section id="delete-account" class="tab-content space-y-8">
-                <div class="border-b border-slate-200 pb-6 mb-8">
-                    <h1 class="font-display text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight mb-4">Account Deletion</h1>
-                    <p class="text-sm text-slate-500">We're sorry to see you go. Below are the steps to permanently delete your Paypadi account and data.</p>
-                </div>
+      <h3>Closing your account</h3>
+      <p>You can delete your account at any time once your balance is zero (see below). We can close an account that breaks these terms; any money in it that is legally yours will be returned to you.</p>
 
-                <!-- Section 1: In-App Deletion -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow hover:border-[#008080]/30 group">
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mb-6 flex items-center gap-3">
-                        <i data-lucide="smartphone" class="w-6 h-6 text-[#008080]"></i> 
-                        In-App Deletion Guide
-                    </h2>
-                    <p class="mb-6">The fastest way to delete your account is directly within the Paypadi mobile app. Follow these 3 simple steps:</p>
-                    
-                    <div class="grid sm:grid-cols-3 gap-6">
-                        <div class="flex flex-col items-center text-center p-4 bg-slate-50 rounded-xl border border-slate-100">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#008080] font-bold shadow-sm mb-3 border border-slate-200">1</div>
-                            <i data-lucide="user" class="w-5 h-5 text-slate-400 mb-2"></i>
-                            <p class="font-semibold text-slate-800">Go to Profile</p>
-                            <p class="text-xs text-slate-500 mt-1">Tap the profile icon on the bottom right.</p>
-                        </div>
-                        <div class="flex flex-col items-center text-center p-4 bg-slate-50 rounded-xl border border-slate-100">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-[#008080] font-bold shadow-sm mb-3 border border-slate-200">2</div>
-                            <i data-lucide="settings" class="w-5 h-5 text-slate-400 mb-2"></i>
-                            <p class="font-semibold text-slate-800">Open Settings</p>
-                            <p class="text-xs text-slate-500 mt-1">Scroll down to the settings section.</p>
-                        </div>
-                        <div class="flex flex-col items-center text-center p-4 bg-red-50 rounded-xl border border-red-100">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-red-500 font-bold shadow-sm mb-3 border border-red-200">3</div>
-                            <i data-lucide="trash-2" class="w-5 h-5 text-red-400 mb-2"></i>
-                            <p class="font-semibold text-red-600">Delete Account</p>
-                            <p class="text-xs text-red-500 mt-1">Tap 'Delete Account' and confirm with PIN.</p>
-                        </div>
-                    </div>
-                </div>
+      <h3>Our responsibility</h3>
+      <p>We work to keep Paypadi running, but networks, banks and partners can fail. We are not liable for losses caused by things outside our control. Nothing here limits rights you have under Nigerian law.</p>
 
-                <div class="relative flex items-center py-5">
-                    <div class="flex-grow border-t border-slate-200"></div>
-                    <span class="flex-shrink-0 mx-4 text-slate-400 text-sm font-medium uppercase tracking-widest">OR</span>
-                    <div class="flex-grow border-t border-slate-200"></div>
-                </div>
+      <h3>The law</h3>
+      <p>These terms are governed by the laws of the Federal Republic of Nigeria. If we change them, we will tell you in the app before the change takes effect.</p>
+    </section>
 
-                <!-- Section 2: Web Form Deletion -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-                    <h2 class="font-display text-2xl font-semibold text-slate-900 mb-2 flex items-center gap-3">
-                        <i data-lucide="globe" class="w-6 h-6 text-[#FFA500]"></i> 
-                        Web Deletion Request
-                    </h2>
-                    <p class="text-slate-600 mb-6">Uninstalled the app already? Fill out this form to request manual account deletion from our support team.</p>
+    <section id="delete-account" aria-labelledby="delete-h">
+      <h2 id="delete-h">Delete your account</h2>
+      <h3>In the app</h3>
+      <ol>
+        <li>Make your balance zero. Riders can spend it or send it to someone; drivers can withdraw it to their bank. An account with money in it cannot be deleted.</li>
+        <li>Open the Account tab and tap Delete account.</li>
+        <li>Enter your password and tap Delete my account.</li>
+      </ol>
+      <h3>What happens</h3>
+      <p>You are signed out everywhere and can no longer sign in. Your name, phone number, email, bank details and push token are removed from your profile. Transaction records stay, without your personal details, because financial regulations require us to keep them. Deletion cannot be undone; you can sign up again with the same phone number later as a new account.</p>
+      <h3>Can't open the app?</h3>
+      <p>Send us a request. This opens WhatsApp with your message to 0813 597 5351; you can also email <a href="mailto:damilolash@gmail.com?subject=Delete%20my%20Paypadi%20account">damilolash@gmail.com</a>. We will confirm it is you, from the phone number on the account, before deleting anything.</p>
+      <form id="delete-form" novalidate>
+        <label class="sr" for="d-name">Your name</label>
+        <input id="d-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <label class="sr" for="d-phone">Phone number on the account</label>
+        <input id="d-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number on the account" required>
+        <label class="sr" for="d-reason">Reason, if you'd like to tell us</label>
+        <textarea id="d-reason" name="reason" placeholder="Reason, if you'd like to tell us"></textarea>
+        <button class="btn btn-amber" type="submit">Request deletion on WhatsApp</button>
+        <p class="msg" id="d-msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </article>
+</main>
 
-                    <form class="space-y-5">
-                        <div class="grid md:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Registered Phone Number</label>
-                                <input type="tel" placeholder="e.g. 08135975351" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#008080] focus:border-transparent outline-none transition-all">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
-                                <input type="email" placeholder="student@university.edu.ng" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#008080] focus:border-transparent outline-none transition-all">
-                            </div>
-                        </div>
-
-                        <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex gap-3 text-red-800 text-sm">
-                            <i data-lucide="alert-triangle" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
-                            <p><strong>Warning:</strong> Account deletion will permanently erase your transaction history, saved cards, and <strong>forfeit any remaining wallet balance</strong>. Please ensure you have withdrawn all funds before requesting deletion.</p>
-                        </div>
-
-                        <button type="button" class="w-full bg-[#FFA500] hover:bg-[#E69500] text-white font-semibold py-4 rounded-xl shadow-[0_4px_14px_0_rgba(255,165,0,0.39)] hover:shadow-[0_6px_20px_rgba(255,165,0,0.23)] hover:-translate-y-0.5 transition-all duration-200">
-                            Request Account Deletion
-                        </button>
-                    </form>
-                </div>
-            </section>
-
-        </article>
-    </main>
-
-    <!-- Global Footer -->
-    <footer class="bg-white border-t border-slate-200 pt-16 pb-8 px-6 mt-auto">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
-                <!-- Brand -->
-                <div class="lg:col-span-2">
-                    <a href="index.html" class="flex items-center gap-2 mb-6">
-                        <img src="assets/images/logo.jpg" alt="Paypadi Logo" class="h-8 w-auto">
-                    </a>
-                    <p class="text-lg text-slate-500 mb-6 max-w-sm">Moving campuses forward with instant, secure, and hassle-free ride payments.</p>
-                    <div class="flex gap-4 text-slate-400">
-                        <a href="#" class="hover:text-[#008080] transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                        <a href="#" class="hover:text-[#008080] transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                        <a href="#" class="hover:text-[#008080] transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                    </div>
-                </div>
-
-                <!-- Links -->
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Product</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-slate-500 hover:text-[#008080] transition-colors text-base">Download App</a></li>
-                        <li><a href="index.html#drivers" class="text-slate-500 hover:text-[#008080] transition-colors text-base">For Drivers</a></li>
-                        <li><a href="index.html#how-it-works" class="text-slate-500 hover:text-[#008080] transition-colors text-base">How it Works</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Support</h4>
-                    <ul class="space-y-3">
-                        <li><a href="https://wa.me/2348135975351" class="text-slate-500 hover:text-[#008080] transition-colors text-base">Contact Us</a></li>
-                        <li><a href="https://wa.me/2348135975351" class="text-slate-500 hover:text-[#008080] transition-colors text-base">WhatsApp Support</a></li>
-                        <li><a href="index.html#faqs" class="text-slate-500 hover:text-[#008080] transition-colors text-base">FAQs</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Contact</h4>
-                    <ul class="space-y-3">
-                        <li class="flex items-start gap-3">
-                            <i data-lucide="map-pin" class="w-5 h-5 text-[#008080] shrink-0 mt-0.5"></i>
-                            <span class="text-slate-500 text-sm leading-relaxed">1 ORITESHEJOLOMI THOMAS CRESCENT, LAGOS, LAGOS STATE</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i data-lucide="phone" class="w-5 h-5 text-[#008080] shrink-0"></i>
-                            <a href="tel:+2348135975351" class="text-slate-500 hover:text-[#008080] transition-colors text-sm">08135975351</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-slate-900 mb-4 text-lg">Legal</h4>
-                    <ul class="space-y-3">
-                        <li><a href="legal.html#privacy" class="text-slate-500 hover:text-[#008080] transition-colors text-base" onclick="switchTab('privacy')">Privacy Policy</a></li>
-                        <li><a href="legal.html#terms" class="text-slate-500 hover:text-[#008080] transition-colors text-base" onclick="switchTab('terms')">Terms of Service</a></li>
-                        <li><a href="legal.html#delete-account" class="text-slate-500 hover:text-[#008080] transition-colors text-base" onclick="switchTab('delete-account')">Account Deletion</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4">
-                <p class="text-sm text-slate-400">© 2026 Paypadi. All rights reserved.</p>
-                <div class="flex flex-col sm:flex-row items-center gap-6">
-                    <div class="flex items-center gap-4 text-slate-300">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        <span class="text-xs font-medium uppercase tracking-wider">Secure SSL 256-bit</span>
-                    </div>
-                    
-                    <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
-                    
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm font-medium text-slate-500">Securely powered by Paystack</span>
-                        <iconify-icon icon="simple-icons:paystack" class="text-[#0BA4DB] text-xl"></iconify-icon>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Floating WhatsApp CTA -->
-    <a href="https://wa.me/2348135975351" target="_blank" class="fixed bottom-8 right-8 z-[100] group flex items-center gap-3">
-        <div class="bg-white px-4 py-2 rounded-xl shadow-lg border border-slate-100 text-slate-900 text-sm font-semibold opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
-            Need help? Message us instantly.
-        </div>
-        <div class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all duration-300">
-            <iconify-icon icon="logos:whatsapp-icon" class="text-3xl"></iconify-icon>
-        </div>
-    </a>
-
-    <script>
-        lucide.createIcons({ strokeWidth: 1.5 });
-
-        // Header scroll effect
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 10) {
-                header.classList.add('shadow-sm');
-                header.classList.replace('bg-white/80', 'bg-white/90');
-            } else {
-                header.classList.remove('shadow-sm');
-                header.classList.replace('bg-white/90', 'bg-white/80');
-            }
-        });
-
-        // Tab Switching Logic
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
-
-        function switchTab(targetId) {
-            // Update URL hash without scrolling
-            history.pushState(null, null, `#${targetId}`);
-
-            // Remove active classes
-            tabBtns.forEach(btn => btn.classList.remove('active'));
-            tabContents.forEach(content => content.classList.remove('active'));
-
-            // Add active classes to target
-            const activeBtn = document.querySelector(`.tab-btn[data-target="${targetId}"]`);
-            const activeContent = document.getElementById(targetId);
-
-            if (activeBtn && activeContent) {
-                activeBtn.classList.add('active');
-                activeContent.classList.add('active');
-                
-                // On mobile, smoothly scroll the active tab into view in the horizontal nav
-                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }
-        }
-
-        // Handle clicks on tab buttons
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-target');
-                switchTab(targetId);
-                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top when switching
-            });
-        });
-
-        // Handle initial load based on URL hash
-        window.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash.replace('#', '');
-            if (hash && document.getElementById(hash)) {
-                switchTab(hash);
-            }
-        });
-    </script>
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h3>Paypadi</h3>
+      <a href="./#how-it-works">How it works</a>
+      <a href="./#fares">Fares</a>
+      <a href="./#drivers">Drivers</a>
+      <a href="./#safety">Safety</a>
+    </div>
+    <div class="foot-col">
+      <h3>Help</h3>
+      <a href="./#faqs">Questions</a>
+      <a href="https://wa.me/2348135975351">WhatsApp us</a>
+      <a href="mailto:damilolash@gmail.com">Email us</a>
+    </div>
+    <div class="foot-col">
+      <h3>Legal</h3>
+      <a href="#privacy">Privacy policy</a>
+      <a href="#terms">Terms of use</a>
+      <a href="#delete-account">Delete your account</a>
+    </div>
+    <div class="foot-contact">
+      <p>1 Oriteshejolomi Thomas Crescent,<br>Lagos, Lagos State, Nigeria</p>
+      <p><a href="https://wa.me/2348135975351">0813 597 5351</a> on WhatsApp<br><a href="mailto:damilolash@gmail.com">damilolash@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="foot-end">
+    <p>© 2026 Paypadi</p>
+    <a class="btn btn-amber btn-small" href="#main">Back to top</a>
+  </div>
+</footer>
+<script src="site.js" defer></script>
 </body>
 </html>
